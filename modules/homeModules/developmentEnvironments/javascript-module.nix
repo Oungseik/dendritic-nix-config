@@ -1,8 +1,9 @@
-{ ... }: {
+{ self, ... }: {
   flake.homeModules.javascriptDevelopmentEnvironment =
     { config, pkgs, ... }:
     let
       home = config.home.homeDirectory;
+      js-debug = self.packages.${pkgs.stdenv.hostPlatform.system}.vscode-js-debug;
     in
     {
       home.sessionVariables = {
@@ -19,7 +20,7 @@
       ];
 
       home.file.".local/share/debuggers/dapDebugServer.js".source =
-        "${pkgs.vscode-js-debug}/lib/node_modules/js-debug/dist/src/dapDebugServer.js";
+        "${js-debug}/lib/js-debug/src/dapDebugServer.js";
 
       home.packages = with pkgs; [
         nodejs
@@ -28,7 +29,7 @@
         pnpm
         prettier
         vscode-langservers-extracted
-        vscode-js-debug
+        js-debug
 
         stripe-cli
       ];

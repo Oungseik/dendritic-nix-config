@@ -17,6 +17,7 @@ Provide independently selectable Home Manager bundles for platform-specific tool
 - Add a platform module only for a real project, using one independently selectable bundle per platform.
 - JavaScript global package directories and Rustup toolchains are intentionally user-writable.
 - JavaScript runtimes and global package managers come from nixpkgs; do not pin them in the module.
+- `javascript-module.nix` installs the flake's `vscode-js-debug` package and links its server to `~/.local/share/debuggers/dapDebugServer.js` for Neovim.
 - Rust activation must remain safe during Home Manager dry runs and idempotent on repeated activation.
 - Rust activation stays limited to ordinary Rustup install, component, and default commands through Home Manager's dry-run-aware `run` helper; existing toolchain repairs remain manual.
 - Debug adapter source paths must come from packages installed by the same module.
