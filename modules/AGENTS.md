@@ -37,6 +37,7 @@ Implement flake outputs as composable feature modules discovered recursively by 
 - The `oung` profile builds the pinned `neovide-recipe` with shared Nixpkgs for both the editor and notes launcher. Remove the input and overlay when shared Nixpkgs carries the backported release.
 - The `khinlapyaewon` profile targets `aarch64-darwin` and `/Users/khinlapyaewon`. It composes the shared CLI tools, password managers, terminal, Tmux, and Zsh features, installs Neovim, and enables the macOS Ghostty binary.
 - `packages.outline-manager` wraps the x86-64 AppImage with its desktop launcher and icon. The upstream stable URL is mutable; update the package version and fixed hash together.
+- `packages.opencode-rune` wraps the official GitHub AppImage for `x86_64-linux` with its desktop entry, icons, and bundled CLI. Update the release version and AppImage hash together.
 - `packages.vscode-js-debug` wraps Microsoft's standalone `js-debug-dap-v<version>.tar.gz` with Node.js from shared Nixpkgs. Update the release version and archive hash together in `packages/vscode-js-debug.nix`.
 - `nixosModules.vpn` installs the custom Outline Manager package alongside sshuttle and enables nixpkgs Throne with TUN mode.
 
@@ -53,6 +54,7 @@ Implement flake outputs as composable feature modules discovered recursively by 
 ## Verification
 
 - Run `just check-nixos` for system or package changes.
+- Run `nix run .#opencode-rune -- --version` on `x86_64-linux` to check the packaged Rune launcher.
 - Run `nix build --no-link .#vscode-js-debug` to check the packaged `js-debug` launcher after a debugger update.
 - Run `just check oung` for Home Manager changes.
 - Run `just check khinlapyaewon` on macOS for changes to that profile.
