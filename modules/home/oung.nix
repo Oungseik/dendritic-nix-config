@@ -5,12 +5,6 @@
     pkgs = import inputs.nixpkgs {
       system = "x86_64-linux";
       config.allowUnfree = true;
-      overlays = [
-        (_final: prev: {
-          # Drop the backport once shared nixpkgs carries Neovide 0.17.7.
-          neovide = prev.callPackage "${inputs.neovide-recipe}/pkgs/by-name/ne/neovide/package.nix" { };
-        })
-      ];
     };
     modules = [
       self.homeModules.oung

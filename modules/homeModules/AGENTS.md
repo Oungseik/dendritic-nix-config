@@ -14,7 +14,7 @@ Define reusable user-level applications, desktop behavior, themes, shells, and t
 - `git-module.nix` owns Git, GitHub CLI.
 - `neovim-module.nix` owns editor tools, sets `EDITOR=nvim`, and clones `https://github.com/oungseik/neovim-config` into `${xdg.configHome}/nvim` during activation only when the path is absent. The checkout stays writable and updates are manual; existing paths are never overwritten or pulled, and paths without Git metadata produce a warning. Initial cloning requires network access; failure stops activation.
 - The Neovim module patches Markdown Oxide to resolve inline Markdown links from the containing document. Check nested links before retiring the patch on a package update.
-- `neovim-module.nix` installs Neovide through `programs.neovide` and generates `~/.config/neovide/config.toml` with the bundled ZedBrains Mono font at 14 pt and JetBrains Mono as fallback.
+- `neovim-module.nix` installs Neovide from shared nixpkgs through `programs.neovide` and generates `~/.config/neovide/config.toml` with the bundled ZedBrains Mono font at 14 pt and JetBrains Mono as fallback.
 - Neovide uses native box drawing with thin and thick stroke sizes of 2 and 3.
 - `password-managers-module.nix` owns `pass`, GnuPG, and terminal pinentry for both home profiles. The GPG agent caches each key's passphrase for 30 minutes from unlock. On Linux the module also installs the `pass` extensions and supplies the Television channel for copying passwords and OTP codes.
 - `desktop-module.nix` owns user tools and services shared across compositors, including `ddcutil`, `wl-clipboard`, and the fallback GNOME Polkit agent; `noctalia-module.nix` disables that agent when Noctalia is composed.

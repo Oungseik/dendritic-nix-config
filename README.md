@@ -48,7 +48,6 @@ the linked Nix files and lock file are the source of truth.
 
 | Package or plugin | Current pin | Where to update it |
 | --- | --- | --- |
-| Neovide | `0.17.7` | `neovide-recipe` in [`flake.nix`](flake.nix); [`oung.nix`](modules/home/oung.nix) uses its Neovide and Skia pins |
 | Claude Desktop | `19.9903.0` | [`claude-desktop.nix`](modules/packages/claude-desktop.nix) |
 | Codex Desktop | `26.1212.41730`, flake commit `9c7bb82` | `codex-desktop-linux` in [`flake.lock`](flake.lock), installed by [`gui-dev-tools.nix`](modules/homeModules/gui-dev-tools.nix) |
 | OpenCode (Rune) | `0.0.0-dev-610` | [`opencode-rune.nix`](modules/packages/opencode-rune.nix) wraps the [Linux x64 AppImage](https://github.com/anomalyco/opencode-rune/releases) |

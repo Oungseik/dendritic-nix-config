@@ -2,10 +2,6 @@
   description = "My personal NixOS and Home Manager configurations";
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
-    neovide-recipe = {
-      url = "github:NixOS/nixpkgs/5a1254ba547768316470671998e63878bf3daef1";
-      flake = false;
-    };
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
