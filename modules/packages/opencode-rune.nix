@@ -6,11 +6,11 @@
       packages = lib.optionalAttrs (system == "x86_64-linux") {
         opencode-rune = pkgs.appimageTools.wrapType2 (finalAttrs: {
           pname = "opencode-rune";
-          version = "0.0.0-dev-600";
+          version = "0.0.0-dev-610";
 
           src = pkgs.fetchurl {
             url = "https://github.com/anomalyco/opencode-rune/releases/download/v${finalAttrs.version}/OpenCode-Rune-${finalAttrs.version}-linux-x64.AppImage";
-            hash = "sha256-4nQ/RaWyC5/GY+m0qQH918IyWV+kT+IHku8vrX8lXsk=";
+            hash = "sha256-sqYo5W01lV1n/rBAozbg/sZgKXWHgdXyOTTo+j+Uj3s=";
           };
 
           extraInstallCommands = ''
