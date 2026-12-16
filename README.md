@@ -69,8 +69,10 @@ Home Manager. It uses its bundled Codex backend
 independently of any separately installed terminal CLI. It shares the upstream
 Codex user profile, so fully exit the official ChatGPT app before launching it.
 
-On `x86_64-linux`, launch **OpenCode (Rune)** from the application menu or run
-`opencode-rune`. Rune and the terminal CLI [share a background service](https://github.com/anomalyco/opencode-rune/blob/dev/docs/trying-opencode-rune.md).
+Home Manager temporarily skips **OpenCode (Rune)**. To reinstall it on
+`x86_64-linux`, set `enableRune = true;` in
+[`gui-dev-tools.nix`](modules/homeModules/gui-dev-tools.nix) and switch Home Manager.
+Rune and the terminal CLI [share a background service](https://github.com/anomalyco/opencode-rune/blob/dev/docs/trying-opencode-rune.md).
 When their CLI versions differ, starting either can replace the running service.
 
 To update pins:
