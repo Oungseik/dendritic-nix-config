@@ -69,8 +69,8 @@
               ];
             };
             "Mod+N" = {
-              _props."hotkey-overlay-title" = "Open notes";
-              spawn = [ "launch-notes" ];
+              _props."hotkey-overlay-title" = "Open Neovide";
+              spawn = [ "neovide" ];
             };
             "Mod+Shift+M" = {
               _props."hotkey-overlay-title" = "Toggle music player: rmpc";
@@ -363,13 +363,6 @@
                   "app-id" = "^(discord|slack)$";
                 };
                 "open-on-workspace" = "communication";
-              };
-            }
-            {
-              "window-rule" = {
-                match._props."app-id" = "^neovide-notes$";
-                "open-on-workspace" = "stash";
-                "open-focused" = true;
               };
             }
             {
