@@ -27,7 +27,6 @@
         bun
         deno
         pnpm
-        prettier
         vscode-langservers-extracted
         js-debug
 
