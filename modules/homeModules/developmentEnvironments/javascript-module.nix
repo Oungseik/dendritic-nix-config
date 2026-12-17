@@ -23,7 +23,7 @@
         "${js-debug}/lib/js-debug/src/dapDebugServer.js";
 
       home.packages = with pkgs; [
-        nodejs
+        nodejs_26
         bun
         deno
         pnpm

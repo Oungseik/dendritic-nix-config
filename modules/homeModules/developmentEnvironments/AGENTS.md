@@ -16,7 +16,7 @@ Provide independently selectable Home Manager bundles for platform-specific tool
 - Python script libraries come from nixpkgs through `python3.withPackages` in `python-module.nix`. Pipx-managed applications remain user-writable state and survive removal of the module.
 - Add a platform module only for a real project, using one independently selectable bundle per platform.
 - JavaScript global package directories and Rustup toolchains are intentionally user-writable.
-- JavaScript runtimes and global package managers come from nixpkgs; do not pin them in the module.
+- Use `pkgs.nodejs_26` for Node.js. Keep JavaScript runtimes and global package managers on shared nixpkgs without separate version pins.
 - `javascript-module.nix` installs the flake's `vscode-js-debug` package and links its server to `~/.local/share/debuggers/dapDebugServer.js` for Neovim.
 - Rust activation must remain safe during Home Manager dry runs and idempotent on repeated activation.
 - Rust activation stays limited to ordinary Rustup install, component, and default commands through Home Manager's dry-run-aware `run` helper; existing toolchain repairs remain manual.
