@@ -28,7 +28,7 @@
                 layout = "us,mm";
                 options = "grp:win_space_toggle,compose:ralt";
               };
-              numlock = { };
+              numlock = false;
             };
             touchpad = {
               "natural-scroll" = { };
