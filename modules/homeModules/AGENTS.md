@@ -46,6 +46,7 @@ Define reusable user-level applications, desktop behavior, themes, shells, and t
 - Profiles can opt into Lutris with `programs.lutris.enable = true`. The gaming module supplies stable WoW64 Wine as its default runner and Winetricks in its runtime. Lutris manages installed games, Wine prefixes, and per-game settings.
 - Zsh reapplies every merged `home.sessionPath` entry for interactive shells when a graphical session carries stale Home Manager source guards.
 - Interactive Zsh sources `~/.config/zsh/local.zsh` at startup when readable; keep local secrets and installer-managed exports there, outside the Nix store.
+- Both profiles use Zoxide for `cd` in Zsh and alias `z` to `cd`.
 - Use Starship's default directory scan timeout in `cli-utils-module.nix`. Setting `scan_timeout = 0` triggers prompt warnings on Starship 1.28.
 - Keep Atuin history slim by excluding simple navigation/listing, screen/session noise, bare editor/UI launches, and bare Git inspections. Preserve argument-bearing editor/UI calls, compound commands, Git mutations, and rare meaningful commands; frequency alone is not an exclusion criterion.
 - Atuin filters match whole commands, never arbitrary command-name prefixes. Filter changes affect future recordings; pruning existing history requires explicit approval.
