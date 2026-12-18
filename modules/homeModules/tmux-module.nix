@@ -4,6 +4,7 @@
 
     programs.tmux = {
       enable = true;
+      terminal = "tmux-256color";
       baseIndex = 1;
       clock24 = true;
       historyLimit = 50000;

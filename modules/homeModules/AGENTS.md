@@ -49,6 +49,7 @@ Define reusable user-level applications, desktop behavior, themes, shells, and t
 - Use Starship's default directory scan timeout in `cli-utils-module.nix`. Setting `scan_timeout = 0` triggers prompt warnings on Starship 1.28.
 - Keep Atuin history slim by excluding simple navigation/listing, screen/session noise, bare editor/UI launches, and bare Git inspections. Preserve argument-bearing editor/UI calls, compound commands, Git mutations, and rare meaningful commands; frequency alone is not an exclusion criterion.
 - Atuin filters match whole commands, never arbitrary command-name prefixes. Filter changes affect future recordings; pruning existing history requires explicit approval.
+- Tmux sets `default-terminal` to `tmux-256color` for both profiles.
 - Tmux resolves `default-shell` from the current user's passwd entry and clears tmux-sensible's `default-command` after plugin loading so dev shells cannot replace it through `$SHELL`.
 - Tmux snapshots are per server: `tmux-resurrect` writes under `~/.local/state/tmux/resurrect/<socket>` and restores all pane processes with `@resurrect-processes ':all:'`; pane contents are not captured.
 - Tmux save and restore stay manual on the plugin's `prefix C-s` / `prefix C-r` bindings, and snapshot retention deliberately stays at the plugin default (age-based cleanup, never below five files).
