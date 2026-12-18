@@ -10,6 +10,7 @@
       gnumake
       nix-prefetch-git
       sqlite
+      tdf
       unzip
       zip
     ];
