@@ -25,6 +25,7 @@
       networking.firewall.interfaces.wlo1.allowedTCPPorts = [ 22 ];
 
       boot.kernelPackages = pkgs.linuxPackages_latest;
+      boot.kernelParams = [ "intel_iommu=on" ];
 
       users.users.chan = {
         isNormalUser = true;
