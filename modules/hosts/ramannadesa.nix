@@ -22,6 +22,7 @@
     {
       networking.hostName = "ramannadesa";
       networking.networkmanager.enable = true;
+      networking.firewall.interfaces.wlo1.allowedTCPPorts = [ 22 ];
 
       users.users.chan = {
         isNormalUser = true;

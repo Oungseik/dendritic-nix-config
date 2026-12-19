@@ -73,6 +73,10 @@ each user. UI edits write to that checkout; share updates through Git.
 For later system changes use `sudo nixos-rebuild switch --flake .#ramannadesa`
 first. Home Manager-only changes need only the `chan` switch.
 
+The firewall allows incoming SSH on `wlo1` only. On trusted Wi-Fi, check the
+VivoBook’s current address with `ip -br -4 addr show wlo1` and connect from
+the other machine with `ssh chan@<address>`.
+
 Edit [Hyprland’s Lua settings](config/hyprland/hyprland.lua) directly. Home
 Manager links `~/.config/hypr/live` to `~/Nix/config/hyprland` and generates
 `~/.config/hypr/hyprland.lua` for the systemd session hooks and loader.
