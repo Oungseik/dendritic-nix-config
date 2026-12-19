@@ -22,6 +22,7 @@
     {
       networking.hostName = "ramannadesa";
       networking.networkmanager.enable = true;
+      networking.networkmanager.wifi.powersave = false;
       networking.firewall.interfaces.wlo1.allowedTCPPorts = [ 22 ];
 
       boot.kernelPackages = pkgs.linuxPackages_latest;
