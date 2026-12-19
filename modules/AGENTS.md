@@ -25,13 +25,12 @@ Implement flake outputs as composable feature modules discovered recursively by 
 - Change `system.stateVersion` or `home.stateVersion` only as part of an explicit migration.
 - `hosts/shared.nix` allows unfree packages on all NixOS hosts regardless of desktop selection.
 - The `hongsawatoi` host enables SSH with password or key login for `oung`, denies root login, and exposes port 22 through the firewall only on its `wlp1s0` Wi-Fi interface. Keep optional tablet public keys in `~oung/.ssh/authorized_keys` outside the Nix store.
-- `hongsawatoi` selects Performance on AC and Power Saver on battery at startup and on `ADP1` charger events, using `power-profiles-daemon`.
+- Keep `power-profiles-daemon` available on all NixOS hosts for manual profile selection. Do not set or hold a profile at startup or on charger or battery events. UPower charge limits are independent.
 - `hosts/suvannabhumi.nix` contains the machine's generated ext4 root, VFAT boot, and swap configuration, registers `oung`, and opens port 22 through the firewall only on its `wlp194s0` Wi-Fi interface. The name differs from `hongsawatoi` because the Wi-Fi card sits on PCI bus `c2`; verify with `ip -br link` on the target host before scoping interface rules.
 - `suvannabhumi` and `ramannadesa` use `pkgs.linuxPackages_latest` from the flake's pinned nixpkgs as their default kernel.
 - On `suvannabhumi`, use `sensors` from `lm_sensors` to read CPU, GPU, and fan sensors exposed by the kernel.
 - Waydroid is disabled on `suvannabhumi`.
 - On `suvannabhumi`, the UPower preset for `BAT0` starts charging below 75% and stops at 80%. Noctalia's charge-threshold switch enables the preset.
-- On `suvannabhumi`, check power status when `power-profiles-daemon` starts and on `AC` or `BAT0` udev events. Hold Performance while AC is online and the battery reports `Not charging` or `Full`. Release the hold when charging starts or AC disconnects so the user's selected profile resumes.
 - `hosts/ramannadesa.nix` registers only `chan` and uses SDDM, Hyprland, and NetworkManager without the development ports or custom DNS in `nixosModules.networking`. Allow SSH on TCP port 22 only through its `wlo1` Wi-Fi interface. Keep its generated Intel hardware settings and UUIDs for ext4 root, VFAT boot, and swap inline and specific to the VivoBook.
 - `ramannadesa` enables Intel DMA remapping with the host-specific `intel_iommu=on` kernel parameter.
 - `nixosModules.hyprland` installs the compositor and portal together from shared Nixpkgs. Home Manager owns session integration and links the live Lua configuration.

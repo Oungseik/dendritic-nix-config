@@ -31,41 +31,6 @@
          CHARGE_LIMIT=75,80
       '';
 
-      services.udev.extraRules = ''
-        ACTION=="add|change", SUBSYSTEM=="power_supply", KERNEL=="AC|BAT0", RUN+="${pkgs.systemd}/bin/systemctl --no-block restart sync-plugged-in-profile.service"
-      '';
-
-      systemd.services.sync-plugged-in-profile = {
-        description = "Update the ThinkPad power profile from AC and battery status";
-        wantedBy = [ "power-profiles-daemon.service" ];
-        bindsTo = [ "power-profiles-daemon.service" ];
-        after = [ "power-profiles-daemon.service" ];
-        startLimitIntervalSec = 0;
-        serviceConfig = {
-          Type = "oneshot";
-          # Starting the hold can pull in the daemon and its wants again.
-          RemainAfterExit = true;
-        };
-        script = ''
-          action=stop
-          if read -r online < /sys/class/power_supply/AC/online && [[ "$online" == 1 ]] &&
-             read -r status < /sys/class/power_supply/BAT0/status; then
-            case "$status" in
-              "Not charging"|Full) action=start ;;
-            esac
-          fi
-          exec ${pkgs.systemd}/bin/systemctl --no-block "$action" plugged-in-performance.service
-        '';
-      };
-
-      systemd.services.plugged-in-performance = {
-        description = "Hold Performance while the ThinkPad is plugged in and the battery is idle";
-        bindsTo = [ "power-profiles-daemon.service" ];
-        after = [ "power-profiles-daemon.service" ];
-        startLimitIntervalSec = 0;
-        serviceConfig.ExecStart = "${pkgs.power-profiles-daemon}/bin/powerprofilesctl launch --profile performance --reason 'Plugged in' --appid plugged-in-performance ${pkgs.coreutils}/bin/sleep infinity";
-      };
-
       boot.kernelPackages = pkgs.linuxPackages_latest;
       environment.systemPackages = [ pkgs.lm_sensors ];
 
