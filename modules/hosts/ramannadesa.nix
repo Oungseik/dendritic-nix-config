@@ -24,6 +24,8 @@
       networking.networkmanager.enable = true;
       networking.firewall.interfaces.wlo1.allowedTCPPorts = [ 22 ];
 
+      boot.kernelPackages = pkgs.linuxPackages_latest;
+
       users.users.chan = {
         isNormalUser = true;
         shell = pkgs.zsh;
