@@ -1,7 +1,8 @@
 # dendritic-nix-config
 
-Personal Nix flake for the `hongsawatoi` and pending `suvannabhumi` NixOS hosts,
-with standalone Home Manager profiles for `oung` and `khinlapyaewon`.
+Personal Nix flake for the `hongsawatoi` and `suvannabhumi` NixOS hosts and the
+pending ASUS VivoBook `ramannadesa`. Home Manager profiles for `oung`, `chan`,
+and `khinlapyaewon` are standalone.
 
 ## Apply
 
@@ -39,6 +40,38 @@ The host module includes the machine's generated hardware configuration. [Host m
 1. Declare the intended user's account in the host module and confirm that `system.stateVersion` matches the first installation release. For remote login, add an SSH firewall rule scoped to the trusted network interface.
 2. Run `just check-nixos`. With the configured root and boot partitions mounted at `/mnt` and `/mnt/boot`, install with `sudo nixos-install --flake .#suvannabhumi`.
 3. After boot, apply system changes with `sudo nixos-rebuild switch --flake .#suvannabhumi`. If the chosen user is `oung`, run `home-manager switch --flake .#oung`. For another user, configure a Home Manager profile for their Linux account.
+
+### Preparing `ramannadesa` (ASUS VivoBook)
+
+`ramannadesa` comes from Rāmaññadesa, “land of the Mon.” `chan@ramannadesa`
+uses SDDM, Hyprland, and Noctalia v5. The [host](modules/hosts/ramannadesa.nix)
+passes `just check-nixos` but **cannot build or install** with the placeholder
+root device. The [Chan profile](modules/home/chan.nix) can already be checked
+with `just check chan`. Both Linux users share the same Noctalia settings via
+`~/Nix/config/noctalia/state/settings.toml`. Keep the checkout at `~/Nix` for
+each user. UI edits write to that checkout; share updates through Git.
+
+1. On the VivoBook, mount the intended installation filesystems under `/mnt`
+   and run `sudo nixos-generate-config --root /mnt`.
+2. Replace the entire placeholder below `BEGIN hardware-configuration.nix` in
+   the host with the attributes from `/mnt/etc/nixos/hardware-configuration.nix`,
+   including `imports` but not the outer function or braces. Confirm the CPU
+   architecture (the host and Chan profile assume `x86_64-linux`), UEFI boot,
+   and mount points.
+   Set `system.stateVersion` to the first installation release. Confirm
+   `home.stateVersion` before first activation; preserve it for an existing home.
+3. From the flake checkout, run `just check-nixos` and `just check chan`.
+   Install with `sudo nixos-install --flake .#ramannadesa`, then set the local
+   password with `sudo nixos-enter --root /mnt -c 'passwd chan'` before rebooting.
+4. After boot, log in as `chan` on a TTY and run `home-manager switch --flake .#chan`
+   from the checkout before starting Hyprland in SDDM. `Super+Return` opens
+   Kitty, `Super+P` opens Noctalia's launcher, and `Super+Shift+Delete` locks.
+5. Copy `wallhaven-2y2wg6_1920x1080.png` to Chan's `~/Pictures/Wallpapers/`.
+   The image is not in the repository. Noctalia resolves the wallpaper and
+   `~/Pictures/Screenshots` relative to each user's home automatically.
+
+For later system changes use `sudo nixos-rebuild switch --flake .#ramannadesa`
+first. Home Manager-only changes need only the `chan` switch.
 
 Edit [Hyprland’s Lua settings](config/hyprland/hyprland.lua) directly. Home
 Manager links `~/.config/hypr/live` to `~/Nix/config/hyprland` and generates
@@ -84,7 +117,7 @@ When their CLI versions differ, starting either can replace the running service.
 To update pins:
 
 - Update shared Nixpkgs and Home Manager with `nix flake update nixpkgs home-manager`.
-- Keep Noctalia v5 on the shared Nixpkgs pin.
+- Keep Noctalia v5 on the shared Nixpkgs pin for both Linux profiles.
 - Update Codex Desktop with `nix flake update codex-desktop-linux`, then switch
   Home Manager; no NixOS rebuild is needed for this package.
 - For the other fetched packages and plugins, update the version or commit and
@@ -107,5 +140,6 @@ untrusted Wi-Fi while this service is enabled.
 ```sh
 just check-nixos
 just check oung
+just check chan
 just check khinlapyaewon  # on the MacBook Neo
 ```

@@ -76,12 +76,12 @@ Default section order:
 
 ## Project Contract
 
-- This is a personal dendritic Nix flake for the `hongsawatoi` (MSI Modern 15 A5M) and `suvannabhumi` (ThinkPad E16 Gen 4) NixOS hosts, with independent Home Manager profiles for `oung` and `khinlapyaewon` (MacBook Neo). A profile does not create or share an account across hosts.
-- Where the `oung` profile is used, deployment is two-phase: switch NixOS first, then switch standalone Home Manager.
+- This is a personal dendritic Nix flake for the `hongsawatoi` (MSI Modern 15 A5M), `suvannabhumi` (ThinkPad E16 Gen 4), and pending `ramannadesa` (ASUS VivoBook) NixOS hosts, with independent Home Manager profiles for `oung`, `chan`, and `khinlapyaewon` (MacBook Neo). A profile does not create or share an account across hosts.
+- For `oung` and `chan`, deployment is two-phase: switch NixOS first, then switch standalone Home Manager.
 - Home Manager-only changes must remain switchable without rebuilding or switching NixOS.
 - `flake.nix` stays a thin `flake-parts`/`import-tree` entry point; implementation belongs under `modules/`.
 - `flake.lock` is generated dependency state; update it through Nix rather than hand-editing it.
-- Home Manager installs only Noctalia v5 from the shared `nixpkgs` pin. Keep the existing v5 UI settings; do not restore v4, Hyprlock, Hypridle, or automatic idle locking.
+- Home Manager installs only Noctalia v5 from the shared `nixpkgs` pin. Share the existing v5 UI settings between `oung` and `chan`; do not restore v4, Hyprlock, Hypridle, or automatic idle locking.
 - `assets/` contains root-owned static inputs, including wallpapers and locally packaged font files. Preserve referenced paths and avoid rewriting binary assets unnecessarily.
 - Do not commit new credentials or secrets.
 
@@ -89,16 +89,16 @@ Default section order:
 
 - Keep commits small and focused, grouping each logical change with its owning DOX updates.
 - Keep `README.md`'s individually pinned package and plugin reference synchronized when their versions or revisions change.
-- Keep the current two-host design direct; register users per host rather than in the shared system module. Generalize only when another real user or host requires it.
+- Register users per host rather than in the shared system module. Generalize only when another real user or host requires it.
 - Prefer the smallest declarative Nix change and reuse existing modules before adding files or dependencies.
 - `just remove-generations <number>...` removes NixOS system generations; `just remove-hm-generations <number>...` removes standalone Home Manager generations. Neither runs garbage collection.
 - Treat hardware identifiers, state versions, and destructive migration steps as machine-specific safety boundaries.
-- Keep each host's generated hardware attributes inline in its host module. Set suvannabhumi's initial `system.stateVersion` from its installation release.
+- Keep each host's generated hardware attributes inline in its host module. Set each new host’s initial `system.stateVersion` from its installation release.
 
 ## Verification
 
-- `just check-nixos` evaluates both NixOS hosts without building.
-- `just check oung` dry-runs the Home Manager activation build.
+- `just check-nixos` checks all three NixOS hosts without building. The VivoBook must not build until its hardware placeholder is replaced.
+- `just check oung` and `just check chan` dry-run the Linux Home Manager activation builds.
 - `just check khinlapyaewon` dry-runs the MacBook Neo Home Manager activation build on macOS.
 
 ## Child DOX Index

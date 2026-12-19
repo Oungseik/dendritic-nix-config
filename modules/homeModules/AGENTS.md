@@ -16,7 +16,7 @@ Define reusable user-level applications, desktop behavior, themes, shells, and t
 - The Neovim module patches Markdown Oxide to resolve inline Markdown links from the containing document. Check nested links before retiring the patch on a package update.
 - `neovim-module.nix` installs Neovide from shared nixpkgs through `programs.neovide` and generates `~/.config/neovide/config.toml` with the bundled ZedBrains Mono font at 14 pt and JetBrains Mono as fallback.
 - Neovide uses native box drawing with thin and thick stroke sizes of 2 and 3.
-- `password-managers-module.nix` owns `pass`, GnuPG, and terminal pinentry for both home profiles. The GPG agent caches each key's passphrase for 30 minutes from unlock. On Linux the module also installs the `pass` extensions and supplies the Television channel for copying passwords and OTP codes.
+- `password-managers-module.nix` owns `pass`, GnuPG, and terminal pinentry for `oung` and `khinlapyaewon`. The GPG agent caches each key's passphrase for 30 minutes from unlock. On Linux the module also installs the `pass` extensions and supplies the Television channel for copying passwords and OTP codes.
 - `desktop-module.nix` owns user tools and services shared across compositors, including `ddcutil`, `wl-clipboard`, and the fallback GNOME Polkit agent; `noctalia-module.nix` disables that agent when Noctalia is composed.
 - `e-reader-module.nix` owns the document readers Evince and Zathura and installs the local ZedBrains Mono package for the girara UI font; Zathura carries the Kanagawa Lotus light palette inline (values from rebelot/kanagawa.nvim), rerenders pages as lotus paper with image hues kept, and renders UI text in the configured ZedBrains Mono size.
 - `shell-scripts-module.nix` owns generated launcher scripts, the QR Scan desktop entry, and the scripts' runtime dependencies.
@@ -35,22 +35,22 @@ Define reusable user-level applications, desktop behavior, themes, shells, and t
 ## Local Contracts
 
 - A feature module must export a unique `flake.homeModules.<name>` value and must not enable itself in a profile.
-- Features must work through the standalone `flake.homeConfigurations.oung` profile and must not depend on Home Manager being embedded into NixOS.
+- Features must work through standalone `flake.homeConfigurations` profiles and must not depend on Home Manager being embedded into NixOS.
 - `gui-dev-tools.nix` installs `inputs.codex-desktop-linux.packages.<system>.default` directly, without a local package wrapper or third-party Home Manager module. Keep the input's upstream dependency pins to match the tested standalone flake; update it with `nix flake update codex-desktop-linux`. Launch it with `codex-desktop` or the ChatGPT Community desktop entry. Do not set `CODEX_CLI_PATH`; its bundled backend remains independent of any separately installed terminal CLI.
 - `homeModules.desktop` must remain compositor-independent and compose with the shared `nixosModules.desktop` system base.
 - `homeModules.desktop` installs `ddcutil` for DDC/CI external-monitor control independently of the desktop shell; `nixosModules.desktop` supplies I²C device access.
 - `homeModules.desktop` installs the Superfile terminal file manager and runs udiskie to automount removable media with its tray icon disabled.
 - Keep compositor modules strictly compositor-specific and composable with the shared desktop modules.
 - Keep binaries invoked by generated configuration or keybindings available from the same profile.
-- Profiles compose `homeModules.terminals` and enable the chosen terminal through its Home Manager `programs.<name>.enable` option. `oung` uses Kitty; Niri and Hyprland open it with `Mod+Return` and `Mod+T`. The macOS `khinlapyaewon` profile uses Ghostty.
+- Profiles compose `homeModules.terminals` and enable the chosen terminal through its Home Manager `programs.<name>.enable` option. `oung` and `chan` use Kitty; Niri and Hyprland open it with `Mod+Return` and `Mod+T`. The macOS `khinlapyaewon` profile uses Ghostty.
 - Profiles can opt into Lutris with `programs.lutris.enable = true`. The gaming module supplies stable WoW64 Wine as its default runner and Winetricks in its runtime. Lutris manages installed games, Wine prefixes, and per-game settings.
 - Zsh reapplies every merged `home.sessionPath` entry for interactive shells when a graphical session carries stale Home Manager source guards.
 - Interactive Zsh sources `~/.config/zsh/local.zsh` at startup when readable; keep local secrets and installer-managed exports there, outside the Nix store.
-- Both profiles use Zoxide for `cd` in Zsh and alias `z` to `cd`.
+- All profiles use Zoxide for `cd` in Zsh and alias `z` to `cd`.
 - Use Starship's default directory scan timeout in `cli-utils-module.nix`. Setting `scan_timeout = 0` triggers prompt warnings on Starship 1.28.
 - Keep Atuin history slim by excluding simple navigation/listing, screen/session noise, bare editor/UI launches, and bare Git inspections. Preserve argument-bearing editor/UI calls, compound commands, Git mutations, and rare meaningful commands; frequency alone is not an exclusion criterion.
 - Atuin filters match whole commands, never arbitrary command-name prefixes. Filter changes affect future recordings; pruning existing history requires explicit approval.
-- Tmux sets `default-terminal` to `tmux-256color` for both profiles.
+- Tmux sets `default-terminal` to `tmux-256color` for `oung` and `khinlapyaewon`.
 - Tmux resolves `default-shell` from the current user's passwd entry and clears tmux-sensible's `default-command` after plugin loading so dev shells cannot replace it through `$SHELL`.
 - Tmux snapshots are per server: `tmux-resurrect` writes under `~/.local/state/tmux/resurrect/<socket>` and restores all pane processes with `@resurrect-processes ':all:'`; pane contents are not captured.
 - Tmux save and restore stay manual on the plugin's `prefix C-s` / `prefix C-r` bindings, and snapshot retention deliberately stays at the plugin default (age-based cleanup, never below five files).
@@ -76,10 +76,10 @@ Define reusable user-level applications, desktop behavior, themes, shells, and t
 - Hide Google Meet's screen-sharing status popup in both Niri and Hyprland while retaining a 3px compositor indicator.
 - Hyprland starts XDG autostart applications through its Home Manager systemd integration so login services such as GNOME Keyring complete startup.
 - Modules that expose mutable configuration still manage their packages, out-of-store links, and stable integration settings; their mutable content is owned by `config/`.
-- `noctalia-module.nix` installs Noctalia v5 from `pkgs.noctalia`, links `config/noctalia` as its config directory, and links `${xdg.stateHome}/noctalia/settings.toml` to the existing `config/noctalia/state/settings.toml` mirror. Adopt existing state files with Home Manager's `-b` backup option rather than forcing replacement.
+- `noctalia-module.nix` installs `pkgs.noctalia` v5 and links both profiles to `~/Nix/config/noctalia` and its `state/settings.toml` mirror via their own home directories. Keep these links in the shared module, not in individual profiles. Adopt existing state files with Home Manager's `-b` backup option rather than forcing replacement.
 - Noctalia owns native locking and clipboard persistence; do not install Hyprlock, Hypridle, or `wl-clip-persist`. Automatic idle locking stays disabled by user preference; `Mod+Shift+Delete` locks manually with `noctalia msg session lock`. Keep Noctalia's existing lock-before-suspend behavior.
 - Noctalia owns Polkit authentication prompts: keep `shell.polkit_agent` enabled through its UI and `services.polkit-gnome.enable = false` in `noctalia-module.nix`. Keep the system's `security.polkit.enable` enabled.
-- Niri and optional Hyprland use native Noctalia startup, launcher, audio, brightness, screenshot, and lock commands. Niri also uses native monitor-power commands; its `Alt+Print` retains the window screenshot. Re-enter the graphical session after activating the migration so the old shell and idle services are no longer running.
+- Niri and Hyprland use native Noctalia startup, launcher, audio, brightness, screenshot, and lock commands. Niri also uses native monitor-power commands; its `Alt+Print` retains the window screenshot. Re-enter the graphical session after activating the migration so the old shell and idle services are no longer running.
 
 ## Work Guidance
 
@@ -94,8 +94,8 @@ Define reusable user-level applications, desktop behavior, themes, shells, and t
 
 ## Verification
 
-- Run `just check oung`.
-- Build `homeConfigurations.oung.activationPackage` after Noctalia integration changes; verify native IPC bindings and absence of the retired shell, locker, and idle services.
+- Run `just check oung` and `just check chan`.
+- Build both Linux activation packages after Noctalia integration changes; verify native IPC bindings and absence of the retired shell, locker, and idle services.
 
 ## Child DOX Index
 

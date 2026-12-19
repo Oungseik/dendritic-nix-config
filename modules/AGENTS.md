@@ -10,7 +10,7 @@ Implement flake outputs as composable feature modules discovered recursively by 
 - `home/` composes Home Manager profiles and owns per-user base settings.
 - `hosts/` composes NixOS systems: `shared.nix` owns reusable host settings, while each host owns its hostname, user accounts, hardware, filesystems, interface-specific firewall rules, and state version.
 - `nixosModules/` owns reusable system features. Its Niri feature provides `xwayland-satellite` for on-demand X11 compatibility. Its Waydroid feature enables containerized Android apps with nftables networking for current kernels.
-- Both NixOS hosts compose `nixosModules.gaming` for native and 32-bit graphics and GameMode. Importing this module also loads `ntsync` at boot for compatible Wine and Proton runners. The standalone `oung` profile composes `homeModules.gaming` for emulators and Windows game launchers. The user activates gaming changes on their machines.
+- `hongsawatoi` and `suvannabhumi` compose `nixosModules.gaming` for native and 32-bit graphics and GameMode. Importing this module also loads `ntsync` at boot for compatible Wine and Proton runners. The standalone `oung` profile composes `homeModules.gaming` for emulators and Windows game launchers. The user activates gaming changes on their machines.
 - `packages/` owns custom package outputs, including Airmux, Claude Desktop, the Outline Manager AppImage wrapper, the soulseek-rs static musl binary, the gruvbox-plus icon pack, and the locally bundled four-face ZedBrains Mono font family. Airmux builds from the `Oungseik/airmux` fork at a pinned rev, because upstream has no release carrying the fork's `init` and `clean` commands; update the rev, version stamp, and both hashes together when rebasing on upstream.
 - `homeModules/` is delegated to its child DOX.
 
@@ -23,7 +23,7 @@ Implement flake outputs as composable feature modules discovered recursively by 
 - Keep `flake.nixosConfigurations` and `flake.homeConfigurations` independent; do not embed Home Manager into the NixOS configuration.
 - Keep machine and system settings in `hosts/` or `nixosModules/`; keep user programs and settings in `home/` or `homeModules/` so they can switch without rebuilding NixOS.
 - Change `system.stateVersion` or `home.stateVersion` only as part of an explicit migration.
-- `hosts/shared.nix` allows unfree packages in both NixOS host configurations regardless of desktop selection.
+- `hosts/shared.nix` allows unfree packages on all NixOS hosts regardless of desktop selection.
 - The `hongsawatoi` host enables SSH with password or key login for `oung`, denies root login, and exposes port 22 through the firewall only on its `wlp1s0` Wi-Fi interface. Keep optional tablet public keys in `~oung/.ssh/authorized_keys` outside the Nix store.
 - `hongsawatoi` selects Performance on AC and Power Saver on battery at startup and on `ADP1` charger events, using `power-profiles-daemon`.
 - `hosts/suvannabhumi.nix` contains the machine's generated ext4 root, VFAT boot, and swap configuration, registers `oung`, and opens port 22 through the firewall only on its `wlp194s0` Wi-Fi interface. The name differs from `hongsawatoi` because the Wi-Fi card sits on PCI bus `c2`; verify with `ip -br link` on the target host before scoping interface rules.
@@ -32,9 +32,11 @@ Implement flake outputs as composable feature modules discovered recursively by 
 - Waydroid is disabled on `suvannabhumi`.
 - On `suvannabhumi`, the UPower preset for `BAT0` starts charging below 75% and stops at 80%. Noctalia's charge-threshold switch enables the preset.
 - On `suvannabhumi`, check power status when `power-profiles-daemon` starts and on `AC` or `BAT0` udev events. Hold Performance while AC is online and the battery reports `Not charging` or `Full`. Release the hold when charging starts or AC disconnects so the user's selected profile resumes.
+- `hosts/ramannadesa.nix` registers only `chan` and uses SDDM, Hyprland, and NetworkManager without the development ports or custom DNS in `nixosModules.networking`. Do not copy interface rules or hardware from another machine. The placeholder root device throws at build evaluation. Replace the entire hardware block with the generated VivoBook attributes before installation.
 - `nixosModules.hyprland` installs the compositor and portal together from shared Nixpkgs. Home Manager owns session integration and links the live Lua configuration.
 - `nixosModules.networking` disables Wi-Fi power saving (`networkmanager.wifi.powersave = false`) so the `rtw89` adapter avoids the latency and jitter seen with the default setting.
-- The `oung` base profile exposes `~/.local/bin` on the shell path for user-installed executables and composes Noctalia v5 with Niri, and installs the local `soulseek-rs` package; there is no shell-version selector.
+- The `oung` profile exposes `~/.local/bin` on the shell path, installs `soulseek-rs`, and composes Niri with Noctalia v5.
+- The standalone `chan` profile targets `/home/chan` on `x86_64-linux`. It composes Hyprland with the same `homeModules.noctalia` settings as `oung`.
 - The `khinlapyaewon` profile targets `aarch64-darwin` and `/Users/khinlapyaewon`. It composes the shared CLI tools, password managers, terminal, Tmux, and Zsh features, installs Neovim, and enables the macOS Ghostty binary.
 - `packages.outline-manager` wraps the x86-64 AppImage with its desktop launcher and icon. The upstream stable URL is mutable; update the package version and fixed hash together.
 - `packages.opencode-rune` wraps the official GitHub AppImage for `x86_64-linux` with its desktop entry, icons, and bundled CLI. Update the release version and AppImage hash together.
@@ -56,7 +58,7 @@ Implement flake outputs as composable feature modules discovered recursively by 
 - Run `just check-nixos` for system or package changes.
 - Run `nix run .#opencode-rune -- --version` on `x86_64-linux` to check the packaged Rune launcher.
 - Run `nix build --no-link .#vscode-js-debug` to check the packaged `js-debug` launcher after a debugger update.
-- Run `just check oung` for Home Manager changes.
+- Run `just check oung` and `just check chan` for Linux Home Manager changes.
 - Run `just check khinlapyaewon` on macOS for changes to that profile.
 
 ## Child DOX Index
