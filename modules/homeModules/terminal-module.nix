@@ -41,6 +41,7 @@
         cursor_beam_thickness = 1;
         cursor_blink_interval = 0;
 
+        remember_window_size = false;
         enable_audio_bell = false;
         background_opacity = "0.9";
 

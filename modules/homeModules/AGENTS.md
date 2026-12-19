@@ -58,7 +58,7 @@ Define reusable user-level applications, desktop behavior, themes, shells, and t
 - Tmux save and restore stay manual on the plugin's `prefix C-s` / `prefix C-r` bindings, and snapshot retention deliberately stays at the plugin default (age-based cleanup, never below five files).
 - Tmux owns pane navigation and keeps 50,000 lines of history; preserve Kitty's disabled `Ctrl+Shift+H/L/X/Z/G` bindings for the Tmux/Vim workflow.
 - Tmux marks the active window by color, without underlining its name.
-- Kitty keeps 10,000 scrollback lines, uses the default repaint delay, and leaves remote control disabled.
+- Kitty leaves window sizing to the compositor. Set `remember_window_size = false` so new windows do not restore a maximized state. Keep 10,000 scrollback lines, the default repaint delay, and remote control disabled.
 - Frequently changed application configuration belongs under `config/<program>` and is linked by its module with `config.lib.file.mkOutOfStoreSymlink` so edits do not require a Home Manager rebuild.
 - Stable application configuration remains declarative in its module. Edit Hyprland behavior under [`config/hyprland`](../../config/hyprland/AGENTS.md), not in the generated entry point.
 - Niri's `wayland.windowManager.niri.settings.binds` is the default source of truth for window, workspace, and monitor navigation; Hyprland mirrors supported semantic equivalents except for the Hyprland-specific bindings documented in `config/hyprland/AGENTS.md`.
