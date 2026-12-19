@@ -9,9 +9,9 @@ enable_sounds = false
 [bar.default]
 background_opacity = 0.19999999552965164
 capsule = true
-capsule_opacity = 0.79999998211860657
+capsule_opacity = 0.8
 capsule_padding = 10.0
-capsule_thickness = 0.69999998807907104
+capsule_thickness = 0.7
 end = ["privacy", "tray", "notifications", "network", "battery", "group:g2", "control-center", "session"]
 font_family = "Roboto Condensed"
 font_weight = 400
@@ -28,7 +28,7 @@ enabled = true
 fill = "surface_container"
 id = "g1"
 members = ["cpu", "ram", "temp"]
-opacity = 0.79999995231628418
+opacity = 0.8
 padding = 10.0
 
 [[bar.default.capsule_group]]
@@ -39,7 +39,7 @@ enabled = true
 fill = "surface_container"
 id = "g2"
 members = ["volume", "brightness"]
-opacity = 0.79999995231628418
+opacity = 0.8
 padding = 10.0
 
 [battery]
@@ -200,7 +200,7 @@ fetch_exchange_rates = false
 open_near_click_control_center = true
 
 [shell.screenshot]
-directory = "/home/oung/Pictures/Screenshots"
+directory = "~/Pictures/Screenshots"
 filename_pattern = "Screenshot from %Y-%m-%d %H-%M-%S"
 
 [shell.session]
@@ -222,16 +222,16 @@ directory_dark = "~/Pictures/Wallpapers"
 directory_light = "~/Pictures/Wallpapers"
 
 [wallpaper.default]
-path = "/home/oung/Pictures/Wallpapers/wallhaven-2y2wg6_1920x1080.png"
+path = "~/Pictures/Wallpapers/wallhaven-2y2wg6_1920x1080.png"
 
 [wallpaper.last]
-path = "/home/oung/Pictures/Wallpapers/wallhaven-2y2wg6_1920x1080.png"
+path = "~/Pictures/Wallpapers/wallhaven-2y2wg6_1920x1080.png"
 
 [wallpaper.monitors.HDMI-A-1]
-path = "/home/oung/Pictures/Wallpapers/wallhaven-2y2wg6_1920x1080.png"
+path = "~/Pictures/Wallpapers/wallhaven-2y2wg6_1920x1080.png"
 
 [wallpaper.monitors.eDP-1]
-path = "/home/oung/Pictures/Wallpapers/wallhaven-2y2wg6_1920x1080.png"
+path = "~/Pictures/Wallpapers/wallhaven-2y2wg6_1920x1080.png"
 
 [weather]
 enabled = false
@@ -267,4 +267,3 @@ show_workspace_label = false
 label_source = "name"
 max_label_chars = 2
 style = "minimal"
-
