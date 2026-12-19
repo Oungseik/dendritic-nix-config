@@ -36,7 +36,7 @@ Implement flake outputs as composable feature modules discovered recursively by 
 - `nixosModules.hyprland` installs the compositor and portal together from shared Nixpkgs. Home Manager owns session integration and links the live Lua configuration.
 - `nixosModules.networking` disables Wi-Fi power saving (`networkmanager.wifi.powersave = false`) so the `rtw89` adapter avoids the latency and jitter seen with the default setting.
 - The `oung` profile exposes `~/.local/bin` on the shell path, installs `soulseek-rs`, and composes Niri with Noctalia v5.
-- The standalone `chan` profile targets `/home/chan` on `x86_64-linux`. It composes Hyprland with the same `homeModules.noctalia` settings as `oung`.
+- The standalone `chan` profile targets `/home/chan` on `x86_64-linux`. It composes Hyprland with the same `homeModules.noctalia` settings as `oung`. It imports `homeModules.browsers`, permits only `google-chrome` as an unfree Home Manager package, and enables Zed directly without Oung’s development tools or Vim mode.
 - The `khinlapyaewon` profile targets `aarch64-darwin` and `/Users/khinlapyaewon`. It composes the shared CLI tools, password managers, terminal, Tmux, and Zsh features, installs Neovim, and enables the macOS Ghostty binary.
 - `packages.outline-manager` wraps the x86-64 AppImage with its desktop launcher and icon. The upstream stable URL is mutable; update the package version and fixed hash together.
 - `packages.opencode-rune` wraps the official GitHub AppImage for `x86_64-linux` with its desktop entry, icons, and bundled CLI. Update the release version and AppImage hash together.

@@ -7,6 +7,7 @@ Define reusable user-level applications, desktop behavior, themes, shells, and t
 ## Ownership
 
 - Each top-level Nix file owns one named Home Manager feature.
+- `browsers-module.nix` provides Firefox and Google Chrome for `oung` and `chan`. Enable Firefox through `programs.firefox` without duplicating it in `home.packages`.
 - `communication-module.nix` owns team and company communication clients.
 - `cli-utils-module.nix` owns shared CLI utilities, including the `tdf` terminal PDF viewer, and Atuin's command-recording filters. It installs and selects the nixpkgs Kanagawa dark flavor for Yazi.
 - `file-share-module.nix` provides rsync, lazyrsync, and the OpenSSH client for local and SSH transfers. It installs SSHFS and the nixpkgs Yazi SSHFS plugin for the `oung` profile. Press `M` then `s` in Yazi to mount or unmount a remote directory. The NixOS configuration owns the SSH service and firewall.

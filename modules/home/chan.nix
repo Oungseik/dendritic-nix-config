@@ -1,9 +1,13 @@
 { inputs, self, ... }:
 {
   flake.homeConfigurations.chan = inputs.home-manager.lib.homeManagerConfiguration {
-    pkgs = inputs.nixpkgs.legacyPackages.x86_64-linux;
+    pkgs = import inputs.nixpkgs {
+      system = "x86_64-linux";
+      config.allowUnfreePackages = [ "google-chrome" ];
+    };
     modules = [
       self.homeModules.chan
+      self.homeModules.browsers
       self.homeModules.cliUtils
       self.homeModules.desktop
       self.homeModules.hyprland
@@ -27,5 +31,6 @@
 
       programs.home-manager.enable = true;
       programs.kitty.enable = true;
+      programs.zed-editor.enable = true;
     };
 }
