@@ -22,7 +22,7 @@ Define reusable user-level applications, desktop behavior, themes, shells, and t
 - `shell-scripts-module.nix` owns generated launcher scripts, the QR Scan desktop entry, and the scripts' runtime dependencies.
 - `gui-dev-tools.nix` installs the local Claude Desktop package, the pinned upstream Codex Desktop package, and Zed with declarative vim mode and mutable user settings. OpenCode Rune is temporarily disabled. Set `enableRune = true;` to install `opencode-rune` on `x86_64-linux`. VS Code and Cursor stay commented out.
 - `gaming-module.nix` installs PCSX2 and Bottles from the shared nixpkgs pin. Open Bottles from Noctalia to install and launch Windows games graphically. The Bottles package includes UMU for Proton games.
-- `hyprland-module.nix` owns the optional Hyprland compositor feature with native Noctalia v5 commands; the selected profile uses Niri.
+- `hyprland-module.nix` links `~/.config/hypr/live` to `~/Nix/config/hyprland`. Home Manager generates the Lua entry point with systemd hooks and `require("live.hyprland")`. NixOS supplies the compositor and portal; keep both Home Manager package options null.
 - `music-module.nix` owns the local-music stack: MPD, mpd-mpris, and rmpc.
 - `niri-module.nix` owns declarative Niri settings, generated KDL validation, keybindings, window rules, layout, and GNOME/GTK/GNOME Keyring portal routing.
 - `theme.nix` owns shared GTK/Qt styling, per-user fontconfig, and the 24px Bibata Modern Ice pointer default; it installs Roboto and the Noto Sans Thai/Myanmar subsets, keeps Roboto as the primary sans-serif with Thai/Myanmar fallback, supplies Myanmar fallback for explicit Roboto requests (including Zed UI), and supplies Thai/Myanmar fallback for ZedBrainsMono requests. Qt 5/6 general fonts inherit GTK's font family and size.
@@ -58,8 +58,8 @@ Define reusable user-level applications, desktop behavior, themes, shells, and t
 - Tmux marks the active window by color, without underlining its name.
 - Kitty keeps 10,000 scrollback lines, uses the default repaint delay, and leaves remote control disabled.
 - Frequently changed application configuration belongs under `config/<program>` and is linked by its module with `config.lib.file.mkOutOfStoreSymlink` so edits do not require a Home Manager rebuild.
-- Stable application configuration remains declarative in its module; `hyprland-module.nix` uses Home Manager's classic Hyprlang output, not Lua.
-- Niri's `wayland.windowManager.niri.settings.binds` is the default source of truth for window, workspace, and monitor navigation; Hyprland mirrors supported semantic equivalents except for explicit Hyprland-specific bindings documented here.
+- Stable application configuration remains declarative in its module. Edit Hyprland behavior under [`config/hyprland`](../../config/hyprland/AGENTS.md), not in the generated entry point.
+- Niri's `wayland.windowManager.niri.settings.binds` is the default source of truth for window, workspace, and monitor navigation; Hyprland mirrors supported semantic equivalents except for the Hyprland-specific bindings documented in `config/hyprland/AGENTS.md`.
 - Home Manager generates and build-validates Niri's `config.kdl`; do not also link or hand-maintain that path.
 - Niri focuses a window on hover only when doing so keeps the view stationary.
 - Niri anchors the laptop panel (`eDP-1`) at (0, 0) so the adapter (`DP-1`) and built-in HDMI port (`HDMI-A-1`) both extend the desktop to the right.
@@ -75,7 +75,6 @@ Define reusable user-level applications, desktop behavior, themes, shells, and t
 - Keep the GNOME portal in the Home Manager portal set so Niri screen sharing remains available when Hyprland is composed in the same profile.
 - Hide Google Meet's screen-sharing status popup in both Niri and Hyprland while retaining a 3px compositor indicator.
 - Hyprland starts XDG autostart applications through its Home Manager systemd integration so login services such as GNOME Keyring complete startup.
-- Hyprland's `Mod+N` note scratchpad starts `$EDITOR` with `~/Notes` as its working directory.
 - Modules that expose mutable configuration still manage their packages, out-of-store links, and stable integration settings; their mutable content is owned by `config/`.
 - `noctalia-module.nix` installs Noctalia v5 from `pkgs.noctalia`, links `config/noctalia` as its config directory, and links `${xdg.stateHome}/noctalia/settings.toml` to the existing `config/noctalia/state/settings.toml` mirror. Adopt existing state files with Home Manager's `-b` backup option rather than forcing replacement.
 - Noctalia owns native locking and clipboard persistence; do not install Hyprlock, Hypridle, or `wl-clip-persist`. Automatic idle locking stays disabled by user preference; `Mod+Shift+Delete` locks manually with `noctalia msg session lock`. Keep Noctalia's existing lock-before-suspend behavior.
@@ -86,10 +85,8 @@ Define reusable user-level applications, desktop behavior, themes, shells, and t
 
 - Extend an existing feature when ownership is clear; add a new module only for an independently selectable feature.
 - Group Niri bindings by purpose inside `settings.binds` and keep hotkey-overlay titles concise.
-- Preserve existing Hyprland bindings when they already behave like their Niri counterparts; change only missing, conflicting, or explicitly Hyprland-specific navigation.
-- In Hyprland, `Mod+H/L` cycles backward/forward through windows on the current workspace; other directional window and monitor bindings use only `H/L` because this profile treats Hyprland topology as horizontal and leaves `J/K` unbound.
 - In Niri, `Mod+Tab` cycles right through columns on the current workspace and wraps to the first, independently of focus history. Stacked/tabbed windows use `Mod+J/K`; floating and tiled layouts use `Mod+Shift+V` to switch focus.
-- In Hyprland, `Mod+Tab` cycles through windows on the current workspace. Both compositors use `Mod+Shift+Tab` to toggle the current and previous workspace.
+- Both compositors use `Mod+Shift+Tab` to toggle the current and previous workspace.
 - Put a desktop tool in `homeModules.desktop` only when it is compositor-independent and intended across desktop profiles.
 - Add each new compositor as its own feature and reuse the shared desktop module instead of copying common tools.
 - Keep packages, session variables, and stable configuration together when they form one feature; split out only configuration that changes frequently.

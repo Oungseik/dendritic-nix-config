@@ -32,6 +32,7 @@ Implement flake outputs as composable feature modules discovered recursively by 
 - Waydroid is disabled on `suvannabhumi`.
 - On `suvannabhumi`, the UPower preset for `BAT0` starts charging below 75% and stops at 80%. Noctalia's charge-threshold switch enables the preset.
 - On `suvannabhumi`, check power status when `power-profiles-daemon` starts and on `AC` or `BAT0` udev events. Hold Performance while AC is online and the battery reports `Not charging` or `Full`. Release the hold when charging starts or AC disconnects so the user's selected profile resumes.
+- `nixosModules.hyprland` installs the compositor and portal together from shared Nixpkgs. Home Manager owns session integration and links the live Lua configuration.
 - `nixosModules.networking` disables Wi-Fi power saving (`networkmanager.wifi.powersave = false`) so the `rtw89` adapter avoids the latency and jitter seen with the default setting.
 - The `oung` base profile exposes `~/.local/bin` on the shell path for user-installed executables and composes Noctalia v5 with Niri, and installs the local `soulseek-rs` package; there is no shell-version selector.
 - The `khinlapyaewon` profile targets `aarch64-darwin` and `/Users/khinlapyaewon`. It composes the shared CLI tools, password managers, terminal, Tmux, and Zsh features, installs Neovim, and enables the macOS Ghostty binary.

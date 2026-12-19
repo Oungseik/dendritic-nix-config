@@ -40,3 +40,5 @@ Keep frequently changed application configuration outside the Nix store so edits
 - Run `noctalia config validate` after Noctalia settings changes.
 
 ## Child DOX Index
+
+- [`hyprland/AGENTS.md`](hyprland/AGENTS.md) — live Lua settings, bindings, and compositor validation. This file retains the shared link policy and Noctalia mirror workflow.

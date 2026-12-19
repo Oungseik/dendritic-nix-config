@@ -40,6 +40,13 @@ The host module includes the machine's generated hardware configuration. [Host m
 2. Run `just check-nixos`. With the configured root and boot partitions mounted at `/mnt` and `/mnt/boot`, install with `sudo nixos-install --flake .#suvannabhumi`.
 3. After boot, apply system changes with `sudo nixos-rebuild switch --flake .#suvannabhumi`. If the chosen user is `oung`, run `home-manager switch --flake .#oung`. For another user, configure a Home Manager profile for their Linux account.
 
+Edit [Hyprland’s Lua settings](config/hyprland/hyprland.lua) directly. Home
+Manager links `~/.config/hypr/live` to `~/Nix/config/hyprland` and generates
+`~/.config/hypr/hyprland.lua` for the systemd session hooks and loader.
+Lua edits need no rebuild. Run `Hyprland --verify-config` after activation to
+check the whole configuration, or `hyprctl reload` in a running session to
+reload it manually.
+
 ## Pinned packages
 
 Most Nix-managed packages are pinned together by the Nixpkgs revision in

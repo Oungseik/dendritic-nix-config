@@ -104,6 +104,6 @@ Default section order:
 ## Child DOX Index
 
 - [`modules/AGENTS.md`](modules/AGENTS.md) — dendritic flake outputs, host and user composition, system modules, Home Manager modules, and packages.
-- [`config/AGENTS.md`](config/AGENTS.md) — frequently changed, out-of-store application configuration, including the UI-generated Noctalia mirror.
+- [`config/AGENTS.md`](config/AGENTS.md) — frequently changed, out-of-store application configuration, including Hyprland Lua and the UI-generated Noctalia mirror.
 
 All paths not delegated above remain owned by this file.
