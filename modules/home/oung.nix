@@ -40,7 +40,7 @@
   };
 
   flake.homeModules.oung =
-    { pkgs, lib, ... }:
+    { pkgs, ... }:
     {
       home = {
         username = "oung";
@@ -48,14 +48,9 @@
       };
 
       home.packages = [
-        pkgs.neovim
         self.packages.${pkgs.stdenv.hostPlatform.system}.soulseek-rs
       ];
       home.sessionPath = [ "$HOME/.local/bin" ];
-
-      home.sessionVariables = {
-        EDITOR = lib.mkDefault "nvim";
-      };
 
       home.stateVersion = "27.05";
       programs.kitty.enable = true;

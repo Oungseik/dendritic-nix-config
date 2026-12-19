@@ -2,27 +2,9 @@
   flake.homeModules.neovim =
     { pkgs, lib, config, ... }:
     {
+      imports = [ self.homeModules.neovimTools ];
+
       home.packages = with pkgs; [
-        neovim
-        ripgrep
-        tree-sitter
-
-        hurl
-        sleek
-        sqruff
-
-        lua-language-server
-        (markdown-oxide.overrideAttrs (old: {
-          patches = (old.patches or [ ]) ++ [ ./markdown-oxide-relative-links.patch ];
-        }))
-        kdlfmt
-        nixd
-        nixfmt
-        stylua
-        tombi
-        vale
-        yaml-language-server
-
         nerd-fonts.jetbrains-mono
         self.packages.${pkgs.stdenv.hostPlatform.system}.zedbrains-mono
       ];
@@ -64,10 +46,6 @@
           mode = "native";
           sizes.default = [ 2 3 ];
         };
-      };
-
-      home.sessionVariables = {
-        EDITOR = "nvim";
       };
     };
 }

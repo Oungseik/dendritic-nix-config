@@ -11,6 +11,7 @@
       self.homeModules.cliUtils
       self.homeModules.desktop
       self.homeModules.hyprland
+      self.homeModules.neovimTools
       self.homeModules.noctalia
       self.homeModules.terminals
       self.homeModules.theme
@@ -19,14 +20,12 @@
   };
 
   flake.homeModules.chan =
-    { pkgs, ... }:
+    { ... }:
     {
       home = {
         username = "chan";
         homeDirectory = "/home/chan";
         stateVersion = "27.05";
-        packages = [ pkgs.neovim ];
-        sessionVariables.EDITOR = "nvim";
       };
 
       programs.home-manager.enable = true;
