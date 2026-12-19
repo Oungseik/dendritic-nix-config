@@ -56,7 +56,7 @@ the linked Nix files and lock file are the source of truth.
 | Package or plugin | Current pin | Where to update it |
 | --- | --- | --- |
 | Claude Desktop | `19.9903.0` | [`claude-desktop.nix`](modules/packages/claude-desktop.nix) |
-| Codex Desktop | `26.1212.41730`, flake commit `9c7bb82` | `codex-desktop-linux` in [`flake.lock`](flake.lock), installed by [`gui-dev-tools.nix`](modules/homeModules/gui-dev-tools.nix) |
+| Codex Desktop | `26.1215.41732`, flake commit `278b06b` | `codex-desktop-linux` in [`flake.lock`](flake.lock), installed by [`gui-dev-tools.nix`](modules/homeModules/gui-dev-tools.nix) |
 | OpenCode (Rune) | `0.0.0-dev-610` | [`opencode-rune.nix`](modules/packages/opencode-rune.nix) wraps the [Linux x64 AppImage](https://github.com/anomalyco/opencode-rune/releases) |
 | Airmux | `0.2.3-unstable-2026-09-12`, commit `77832c6` | [`airmux.nix`](modules/packages/airmux.nix); personal fork |
 | vscode-js-debug | `1.151.0` | [`vscode-js-debug.nix`](modules/packages/vscode-js-debug.nix) uses the [standalone DAP release](https://github.com/microsoft/vscode-js-debug/releases) |
@@ -84,7 +84,7 @@ When their CLI versions differ, starting either can replace the running service.
 To update pins:
 
 - Update shared Nixpkgs and Home Manager with `nix flake update nixpkgs home-manager`.
-- Noctalia comes from shared Nixpkgs (currently `5.7.0`). Keep it on v5.
+- Keep Noctalia v5 on the shared Nixpkgs pin.
 - Update Codex Desktop with `nix flake update codex-desktop-linux`, then switch
   Home Manager; no NixOS rebuild is needed for this package.
 - For the other fetched packages and plugins, update the version or commit and
