@@ -76,7 +76,7 @@ Default section order:
 
 ## Project Contract
 
-- This is a personal dendritic Nix flake for the `hongsawatoi` (MSI Modern 15 A5M), `suvannabhumi` (ThinkPad E16 Gen 4), and pending `ramannadesa` (ASUS VivoBook) NixOS hosts, with independent Home Manager profiles for `oung`, `chan`, and `khinlapyaewon` (MacBook Neo). A profile does not create or share an account across hosts.
+- This is a personal dendritic Nix flake for the `hongsawatoi` (MSI Modern 15 A5M), `suvannabhumi` (ThinkPad E16 Gen 4), and `ramannadesa` (ASUS VivoBook) NixOS hosts, with independent Home Manager profiles for `oung`, `chan`, and `khinlapyaewon` (MacBook Neo). A profile does not create or share an account across hosts.
 - For `oung` and `chan`, deployment is two-phase: switch NixOS first, then switch standalone Home Manager.
 - Home Manager-only changes must remain switchable without rebuilding or switching NixOS.
 - `flake.nix` stays a thin `flake-parts`/`import-tree` entry point; implementation belongs under `modules/`.
@@ -97,7 +97,7 @@ Default section order:
 
 ## Verification
 
-- `just check-nixos` checks all three NixOS hosts without building. The VivoBook must not build until its hardware placeholder is replaced.
+- `just check-nixos` checks all three NixOS hosts without building.
 - `just check oung` and `just check chan` dry-run the Linux Home Manager activation builds.
 - `just check khinlapyaewon` dry-runs the MacBook Neo Home Manager activation build on macOS.
 

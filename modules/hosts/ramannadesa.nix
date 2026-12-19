@@ -38,11 +38,40 @@
       system.stateVersion = "27.05";
 
       # ---- BEGIN hardware-configuration.nix ----
-      # Replace everything below with the generated module's attributes, not its outer function.
-      nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
+      imports = [
+        (modulesPath + "/installer/scan/not-detected.nix")
+      ];
+
+      boot.initrd.availableKernelModules = [
+        "vmd"
+        "xhci_pci"
+        "nvme"
+        "usb_storage"
+        "sd_mod"
+      ];
+      boot.initrd.kernelModules = [ ];
+      boot.kernelModules = [ "kvm-intel" ];
+      boot.extraModulePackages = [ ];
+
       fileSystems."/" = {
-        fsType = "auto";
-        device = throw "ramannadesa: replace the placeholder in modules/hosts/ramannadesa.nix with the VivoBook's generated hardware configuration";
+        device = "/dev/disk/by-uuid/ddfbd658-7c44-4f54-bfc9-dee0f632dac5";
+        fsType = "ext4";
       };
+
+      fileSystems."/boot" = {
+        device = "/dev/disk/by-uuid/CA1B-6261";
+        fsType = "vfat";
+        options = [
+          "fmask=0077"
+          "dmask=0077"
+        ];
+      };
+
+      swapDevices = [
+        { device = "/dev/disk/by-uuid/5dfe48e1-2d66-418b-9cd4-b2e4b7ec89a6"; }
+      ];
+
+      nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
+      hardware.cpu.intel.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
     };
 }
