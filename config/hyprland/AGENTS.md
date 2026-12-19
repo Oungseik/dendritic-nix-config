@@ -22,7 +22,7 @@ Keep Hyprland behavior editable without rebuilding Home Manager.
 
 ## Verification
 
-- From the checkout root, run `Hyprland --verify-config -c "$PWD/config/hyprland/hyprland.lua"`. After activation, run `Hyprland --verify-config` to include the generated loader and directory link.
+- From the checkout root, run `Hyprland --verify-config -c "$PWD/config/hyprland/hyprland.lua"`. After activation, check both `Hyprland --verify-config` and `Hyprland --verify-config -c ~/.config/hypr/hyprland.lua`. The latter resolves the loader into the Nix store. If the live file is missing, verify `readlink -e ~/.config/hypr/live/hyprland.lua` points into `~/Nix/config/hyprland`.
 - On a Hyprland system with LuaLS installed, run `lua-language-server --check="$PWD" --checklevel=Warning` from this directory.
 
 ## Child DOX Index

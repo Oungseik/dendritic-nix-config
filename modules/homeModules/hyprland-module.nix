@@ -12,8 +12,8 @@
       portalPackage = null;
       systemd.enableXdgAutostart = true;
 
-      # Keep Home Manager's session hooks in the generated hyprland.lua.
-      extraConfig = ''require("live.hyprland")'';
+      # Hyprland can resolve the generated loader into /nix/store before looking up modules.
+      extraConfig = ''require("${config.xdg.configHome}/hypr/live/hyprland.lua")'';
     };
   };
 }
