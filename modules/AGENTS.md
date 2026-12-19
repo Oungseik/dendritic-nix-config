@@ -41,7 +41,7 @@ Implement flake outputs as composable feature modules discovered recursively by 
 - `packages.outline-manager` wraps the x86-64 AppImage with its desktop launcher and icon. The upstream stable URL is mutable; update the package version and fixed hash together.
 - `packages.opencode-rune` wraps the official GitHub AppImage for `x86_64-linux` with its desktop entry, icons, and bundled CLI. Update the release version and AppImage hash together.
 - `packages.vscode-js-debug` wraps Microsoft's standalone `js-debug-dap-v<version>.tar.gz` with Node.js from shared Nixpkgs. Update the release version and archive hash together in `packages/vscode-js-debug.nix`.
-- `nixosModules.vpn` installs the custom Outline Manager package alongside sshuttle and enables nixpkgs Throne with TUN mode.
+- `nixosModules.throne` enables Throne with TUN support on `ramannadesa`. `hongsawatoi` and `suvannabhumi` use `nixosModules.vpn`, which imports `nixosModules.throne` and adds Outline Manager and sshuttle.
 
 ## Work Guidance
 

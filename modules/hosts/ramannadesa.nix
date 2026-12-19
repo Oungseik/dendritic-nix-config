@@ -7,6 +7,7 @@
       self.nixosModules.desktop
       self.nixosModules.sddm
       self.nixosModules.hyprland
+      self.nixosModules.throne
     ];
   };
 
