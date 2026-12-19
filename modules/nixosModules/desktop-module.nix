@@ -31,6 +31,7 @@
 
       gdk-pixbuf.modulePackages = [ pkgs.librsvg ];
       seahorse.enable = true;
+      thunar.enable = true;
     };
 
     environment.systemPackages = [ pkgs.home-manager ];

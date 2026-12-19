@@ -47,6 +47,7 @@ Implement flake outputs as composable feature modules discovered recursively by 
 
 - Put runtime dependencies in the same scope as their consumer: `home.packages` for user features and `environment.systemPackages` for system features.
 - Keep `nixosModules.desktop` focused on shared system services and `homeModules.desktop` focused on shared user tools and services; both desktop bases must remain compositor- and display-manager-independent.
+- `nixosModules.desktop` enables Thunar on every NixOS host. Keep Yazi and its file manager shortcuts in Home Manager.
 - `nixosModules.desktop` enables I²C devices with native NixOS group/seat udev permissions for DDC/CI monitor control, independently of the desktop shell.
 - `hosts/hongsawatoi.nix` adds `oung` to `i2c` for DDC/CI access without sudo; activate the NixOS configuration and start a fresh login session after changing membership.
 - Noctalia v5 authenticates through the system's `login` PAM stack. Keep `security.pam.services.login.enableGnomeKeyring`; no Hyprlock PAM service is needed.
