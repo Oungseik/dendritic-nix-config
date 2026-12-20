@@ -42,6 +42,7 @@ Define reusable user-level applications, desktop behavior, themes, shells, and t
 - `homeModules.desktop` must remain compositor-independent and compose with the shared `nixosModules.desktop` system base.
 - `homeModules.desktop` installs `ddcutil` for DDC/CI external-monitor control independently of the desktop shell; `nixosModules.desktop` supplies I²C device access.
 - `homeModules.desktop` installs the Superfile terminal file manager and runs udiskie to automount removable media with its tray icon disabled.
+- `homeModules.desktop` sets Thunar thumbnails to **Local Files Only** via Xfconf at each activation. Individual profiles can override this default.
 - Keep compositor modules strictly compositor-specific and composable with the shared desktop modules.
 - Keep binaries invoked by generated configuration or keybindings available from the same profile.
 - Profiles compose `homeModules.terminals` and enable the chosen terminal through its Home Manager `programs.<name>.enable` option. `oung` and `chan` use Kitty; Niri and Hyprland open it with `Mod+Return` and `Mod+T`. The macOS `khinlapyaewon` profile uses Ghostty.
