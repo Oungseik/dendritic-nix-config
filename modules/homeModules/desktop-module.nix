@@ -14,6 +14,7 @@
       udiskie = {
         enable = true;
         tray = "never";
+        settings.program_options.file_manager = lib.getExe pkgs.thunar;
       };
     };
   };
