@@ -4,6 +4,7 @@
     modules = [
       self.nixosModules.ramannadesa
       self.nixosModules.sharedHost
+      self.nixosModules.kernelModuleCertificates
       self.nixosModules.desktop
       self.nixosModules.sddm
       self.nixosModules.hyprland

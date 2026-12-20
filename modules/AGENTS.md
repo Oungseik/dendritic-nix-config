@@ -34,6 +34,7 @@ Implement flake outputs as composable feature modules discovered recursively by 
 - `hosts/ramannadesa.nix` registers only `chan` and uses SDDM, Hyprland, and NetworkManager without the development ports or custom DNS in `nixosModules.networking`. Allow SSH on TCP port 22 only through its `wlo1` Wi-Fi interface. Keep its generated Intel hardware settings and UUIDs for ext4 root, VFAT boot, and swap inline and specific to the VivoBook.
 - On `ramannadesa`, disable Wi-Fi power saving in the host’s NetworkManager settings to avoid latency spikes on the Realtek RTL8821CE.
 - `ramannadesa` enables Intel DMA remapping with the host-specific `intel_iommu=on` kernel parameter.
+- Only `ramannadesa` imports `nixosModules.kernelModuleCertificates`. Embed the selected module tree’s certificates in the kernel and keep the generation’s `kernel` link and `boot.json` entry aligned. Do not force module signature enforcement.
 - `nixosModules.hyprland` installs the compositor and portal together from shared Nixpkgs. Home Manager owns session integration and links the live Lua configuration.
 - `nixosModules.networking` disables Wi-Fi power saving (`networkmanager.wifi.powersave = false`) so the `rtw89` adapter avoids the latency and jitter seen with the default setting.
 - The `oung` profile exposes `~/.local/bin` on the shell path, installs `soulseek-rs`, and composes Niri with Noctalia v5.
