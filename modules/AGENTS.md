@@ -27,8 +27,9 @@ Implement flake outputs as composable feature modules discovered recursively by 
 - The `hongsawatoi` host enables SSH with password or key login for `oung`, denies root login, and exposes port 22 through the firewall only on its `wlp1s0` Wi-Fi interface. Keep optional tablet public keys in `~oung/.ssh/authorized_keys` outside the Nix store.
 - Keep `power-profiles-daemon` available on all NixOS hosts for manual profile selection. Do not set or hold a profile at startup or on charger or battery events. UPower charge limits are independent.
 - `hosts/suvannabhumi.nix` contains the machine's generated ext4 root, VFAT boot, and swap configuration, registers `oung`, and opens port 22 through the firewall only on its `wlp194s0` Wi-Fi interface. The name differs from `hongsawatoi` because the Wi-Fi card sits on PCI bus `c2`; verify with `ip -br link` on the target host before scoping interface rules.
-- `suvannabhumi` and `ramannadesa` use `pkgs.linuxPackages_latest` from the flake's pinned nixpkgs as their default kernel.
-- On `suvannabhumi`, use `sensors` from `lm_sensors` to read CPU, GPU, and fan sensors exposed by the kernel.
+- `hongsawatoi`, `suvannabhumi`, and `ramannadesa` each select `pkgs.linuxPackages_latest` from the flake's pinned nixpkgs.
+- On `hongsawatoi` and `suvannabhumi`, use `sensors` from `lm_sensors` to read sensors exposed by the kernel.
+- On `hongsawatoi`, load `config.boot.kernelPackages.msi-ec` for EC firmware `155LEMS1.106`. Noctalia's charge-threshold switch enables the `BAT1` UPower preset (70% start, 80% stop).
 - Waydroid is disabled on `suvannabhumi`.
 - On `suvannabhumi`, the UPower preset for `BAT0` starts charging below 75% and stops at 80%. Noctalia's charge-threshold switch enables the preset.
 - `hosts/ramannadesa.nix` registers only `chan` and uses SDDM, Hyprland, and NetworkManager without the development ports or custom DNS in `nixosModules.networking`. Allow SSH on TCP port 22 only through its `wlo1` Wi-Fi interface. Keep its generated Intel hardware settings and UUIDs for ext4 root, VFAT boot, and swap inline and specific to the VivoBook.
@@ -59,6 +60,7 @@ Implement flake outputs as composable feature modules discovered recursively by 
 ## Verification
 
 - Run `just check-nixos` for system or package changes.
+- After a kernel change on `hongsawatoi`, verify `modinfo -n msi-ec` resolves under `updates/` and `udevadm info -q property /sys/class/power_supply/BAT1` includes `CHARGE_LIMIT=70,80`.
 - Run `nix run .#opencode-rune -- --version` on `x86_64-linux` to check the packaged Rune launcher.
 - Run `nix build --no-link .#vscode-js-debug` to check the packaged `js-debug` launcher after a debugger update.
 - Run `just check oung` and `just check chan` for Linux Home Manager changes.

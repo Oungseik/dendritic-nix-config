@@ -30,6 +30,15 @@
       networking.hostName = "hongsawatoi";
       networking.firewall.interfaces.wlp1s0.allowedTCPPorts = [ 22 ];
 
+      # msi-ec sets the start threshold ten points below the stop threshold.
+      services.udev.extraHwdb = ''
+        battery:BAT1:*:dmi:*:pnModern15A5M:*
+         CHARGE_LIMIT=70,80
+      '';
+
+      boot.kernelPackages = pkgs.linuxPackages_latest;
+      environment.systemPackages = [ pkgs.lm_sensors ];
+
       users.users.oung = {
         isNormalUser = true;
         description = "Oung Seik Nyan";
@@ -52,10 +61,7 @@
       };
 
       # ---- BEGIN hardware-configuration.nix ----
-      # Stock generated `hardware-configuration.nix` from `nixos-generate-config`,
-      # inlined instead of kept as a separate file; runs to the end of this module.
-      # When creating a new host, paste the freshly generated contents over this
-      # block (keep hostName, stateVersion, and any hand-added mounts above).
+      # Preserve the external MSI EC driver when regenerating this block.
 
       imports = [ (modulesPath + "/installer/scan/not-detected.nix") ];
 
@@ -67,8 +73,12 @@
         "rtsx_pci_sdmmc"
       ];
       boot.initrd.kernelModules = [ ];
-      boot.kernelModules = [ "kvm-amd" ];
-      boot.extraModulePackages = [ ];
+      # The in-tree driver does not recognize EC firmware 155LEMS1.106.
+      boot.kernelModules = [
+        "kvm-amd"
+        "msi-ec"
+      ];
+      boot.extraModulePackages = [ config.boot.kernelPackages.msi-ec ];
 
       fileSystems."/" = {
         device = "/dev/disk/by-uuid/8b220869-87c5-4afe-8e4d-817bb0f93c67";
