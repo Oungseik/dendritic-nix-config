@@ -35,7 +35,7 @@ Implement flake outputs as composable feature modules discovered recursively by 
 - `hosts/ramannadesa.nix` registers only `chan` and uses SDDM, Hyprland, and NetworkManager without the development ports or custom DNS in `nixosModules.networking`. Allow SSH on TCP port 22 only through its `wlo1` Wi-Fi interface. Keep its generated Intel hardware settings and UUIDs for ext4 root, VFAT boot, and swap inline and specific to the VivoBook.
 - On `ramannadesa`, disable Wi-Fi power saving in the host’s NetworkManager settings to avoid latency spikes on the Realtek RTL8821CE.
 - `ramannadesa` enables Intel DMA remapping with the host-specific `intel_iommu=on` kernel parameter.
-- Only `ramannadesa` imports `nixosModules.kernelModuleCertificates`. Embed the selected module tree’s certificates in the kernel and keep the generation’s `kernel` link and `boot.json` entry aligned. Do not force module signature enforcement.
+- `ramannadesa` and `hongsawatoi` import `nixosModules.kernelModuleCertificates`. Embed the selected module tree’s certificates without forcing signature enforcement. Keep the generation’s `kernel` link and `boot.json` entry aligned. On `hongsawatoi`, include the replacement driver’s `updates/msi-ec.ko.cer` via `boot.extraModuleCertificates` because the aggregate bundle omits it.
 - `nixosModules.hyprland` installs the compositor and portal together from shared Nixpkgs. Home Manager owns session integration and links the live Lua configuration.
 - `nixosModules.networking` disables Wi-Fi power saving (`networkmanager.wifi.powersave = false`) so the `rtw89` adapter avoids the latency and jitter seen with the default setting.
 - The `oung` profile exposes `~/.local/bin` on the shell path, installs `soulseek-rs`, and composes Niri with Noctalia v5.
@@ -60,7 +60,7 @@ Implement flake outputs as composable feature modules discovered recursively by 
 ## Verification
 
 - Run `just check-nixos` for system or package changes.
-- After a kernel change on `hongsawatoi`, verify `modinfo -n msi-ec` resolves under `updates/` and `udevadm info -q property /sys/class/power_supply/BAT1` includes `CHARGE_LIMIT=70,80`.
+- After a kernel change on `hongsawatoi`, verify `modinfo -n msi-ec` resolves under `updates/` and `udevadm info -q property /sys/class/power_supply/BAT1` includes `CHARGE_LIMIT=70,80`. Expect `/sys/module/msi_ec/taint` to report `O` (out-of-tree), not `E` (unverified).
 - Run `nix run .#opencode-rune -- --version` on `x86_64-linux` to check the packaged Rune launcher.
 - Run `nix build --no-link .#vscode-js-debug` to check the packaged `js-debug` launcher after a debugger update.
 - Run `just check oung` and `just check chan` for Linux Home Manager changes.

@@ -5,6 +5,7 @@
     modules = [
       self.nixosModules.hongsawatoi
       self.nixosModules.sharedHost
+      self.nixosModules.kernelModuleCertificates
       self.nixosModules.desktop
       self.nixosModules.sddm
       # self.nixosModules.gdm
@@ -37,6 +38,8 @@
       '';
 
       boot.kernelPackages = pkgs.linuxPackages_latest;
+      # Nixpkgs skips the certificate when a driver replaces an in-tree module.
+      boot.extraModuleCertificates = [ "updates/msi-ec.ko.cer" ];
       environment.systemPackages = [ pkgs.lm_sensors ];
 
       users.users.oung = {
