@@ -24,6 +24,7 @@ Implement flake outputs as composable feature modules discovered recursively by 
 - Keep machine and system settings in `hosts/` or `nixosModules/`; keep user programs and settings in `home/` or `homeModules/` so they can switch without rebuilding NixOS.
 - Change `system.stateVersion` or `home.stateVersion` only as part of an explicit migration.
 - `hosts/shared.nix` allows unfree packages on all NixOS hosts regardless of desktop selection.
+- `hosts/shared.nix` schedules weekly Nix garbage collection on all hosts. Express the seven-day generation cutoff as `--delete-older-than 7d`.
 - The `hongsawatoi` host enables SSH with password or key login for `oung`, denies root login, and exposes port 22 through the firewall only on its `wlp1s0` Wi-Fi interface. Keep optional tablet public keys in `~oung/.ssh/authorized_keys` outside the Nix store.
 - Keep `power-profiles-daemon` available on all NixOS hosts for manual profile selection. Do not set or hold a profile at startup or on charger or battery events. UPower charge limits are independent.
 - `hosts/suvannabhumi.nix` contains the machine's generated ext4 root, VFAT boot, and swap configuration, registers `oung`, and opens port 22 through the firewall only on its `wlp194s0` Wi-Fi interface. The name differs from `hongsawatoi` because the Wi-Fi card sits on PCI bus `c2`; verify with `ip -br link` on the target host before scoping interface rules.
