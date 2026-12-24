@@ -260,10 +260,12 @@ visualization = "none"
 [widget.taskbar]
 group_by_workspace = true
 hide_empty_workspaces = true
+label_source = "id"
 minimal = true
-show_workspace_label = false
+workspace_label_placement = "inside"
 
 [widget.workspaces]
 label_source = "name"
 max_label_chars = 2
 style = "minimal"
+
