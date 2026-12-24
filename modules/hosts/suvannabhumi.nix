@@ -4,6 +4,7 @@
     modules = [
       self.nixosModules.suvannabhumi
       self.nixosModules.sharedHost
+      self.nixosModules.kernelModuleCertificates
       self.nixosModules.desktop
       self.nixosModules.sddm
       self.nixosModules.niri
