@@ -32,6 +32,7 @@ Implement flake outputs as composable feature modules discovered recursively by 
 - On `hongsawatoi` and `suvannabhumi`, use `sensors` from `lm_sensors` to read sensors exposed by the kernel.
 - On `hongsawatoi`, load `config.boot.kernelPackages.msi-ec` for EC firmware `155LEMS1.106`. Noctalia's charge-threshold switch enables the `BAT1` UPower preset (70% start, 80% stop).
 - Waydroid is disabled on `suvannabhumi`.
+- On `suvannabhumi`, set BlueZ `General.KernelExperimental` to the ISO socket UUID only for LE Audio. Keep Classic Bluetooth input devices subject to bonding.
 - On `suvannabhumi`, the UPower preset for `BAT0` starts charging below 75% and stops at 80%. Noctalia's charge-threshold switch enables the preset.
 - `hosts/ramannadesa.nix` registers only `chan` and uses SDDM, Hyprland, and NetworkManager without the development ports or custom DNS in `nixosModules.networking`. Allow SSH on TCP port 22 only through its `wlo1` Wi-Fi interface. Keep its generated Intel hardware settings and UUIDs for ext4 root, VFAT boot, and swap inline and specific to the VivoBook.
 - On `ramannadesa`, disable Wi-Fi power saving in the host’s NetworkManager settings to avoid latency spikes on the Realtek RTL8821CE.

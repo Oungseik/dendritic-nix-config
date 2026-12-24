@@ -27,6 +27,9 @@
       networking.hostName = "suvannabhumi";
       networking.firewall.interfaces.wlp194s0.allowedTCPPorts = [ 22 ];
 
+      # Enable only the Bluetooth ISO socket required by LE Audio.
+      hardware.bluetooth.settings.General.KernelExperimental = "6fbaf188-05e0-496a-9885-d6ddfdb4e03e";
+
       services.udev.extraHwdb = ''
         battery:BAT0:*:dmi:*:pvrThinkPadE16Gen4:*
          CHARGE_LIMIT=75,80
