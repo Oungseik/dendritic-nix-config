@@ -31,7 +31,7 @@ hl.config({
 	},
 	animations = { enabled = true },
 	dwindle = { preserve_split = true },
-	master = { special_scale_factor = 0.9, mfact = 0.625 },
+	master = { mfact = 0.625 },
 	misc = { force_default_wallpaper = 0 },
 })
 
