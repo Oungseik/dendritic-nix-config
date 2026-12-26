@@ -46,6 +46,7 @@ Define reusable user-level applications, desktop behavior, themes, shells, and t
 - Keep compositor modules strictly compositor-specific and composable with the shared desktop modules.
 - Keep binaries invoked by generated configuration or keybindings available from the same profile.
 - Profiles compose `homeModules.terminals` and enable the chosen terminal through its Home Manager `programs.<name>.enable` option. `oung` and `chan` use Kitty; Niri and Hyprland open it with `Mod+Return` and `Mod+T`. The macOS `khinlapyaewon` profile uses Ghostty.
+- `gaming-module.nix` backports the Clang 23 fixes for GNUstep Base required by Bottles through `patool` and `unar`. Remove the overlay once shared nixpkgs includes [#607236](https://github.com/NixOS/nixpkgs/pull/607236).
 - Profiles can opt into Lutris with `programs.lutris.enable = true`. The gaming module supplies stable WoW64 Wine as its default runner and Winetricks in its runtime. Lutris manages installed games, Wine prefixes, and per-game settings.
 - Zsh reapplies every merged `home.sessionPath` entry for interactive shells when a graphical session carries stale Home Manager source guards.
 - Interactive Zsh sources `~/.config/zsh/local.zsh` at startup when readable; keep local secrets and installer-managed exports there, outside the Nix store.
