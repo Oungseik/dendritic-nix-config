@@ -25,7 +25,6 @@
       home.packages = with pkgs; [
         nodejs_26
         bun
-        deno
         pnpm
         vscode-langservers-extracted
         js-debug
