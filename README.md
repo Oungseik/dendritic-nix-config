@@ -89,7 +89,7 @@ the linked Nix files and lock file are the source of truth.
 | --- | --- | --- |
 | Claude Desktop | `19.9903.0` | [`claude-desktop.nix`](modules/packages/claude-desktop.nix) |
 | Codex Desktop | `26.1215.41732`, flake commit `278b06b` | `codex-desktop-linux` in [`flake.lock`](flake.lock), installed by [`gui-dev-tools.nix`](modules/homeModules/gui-dev-tools.nix) |
-| OpenCode (Rune) | `0.0.0-dev-610` | [`opencode-rune.nix`](modules/packages/opencode-rune.nix) wraps the [Linux x64 AppImage](https://github.com/anomalyco/opencode-rune/releases) |
+| OpenCode Desktop | [`2.6.7`](https://github.com/anomalyco/opencode/releases/tag/v2.6.7) Linux x86-64 AppImage | [`opencode-desktop.nix`](modules/packages/opencode-desktop.nix) |
 | Airmux | `0.2.3-unstable-2026-09-12`, commit `77832c6` | [`airmux.nix`](modules/packages/airmux.nix); personal fork |
 | vscode-js-debug | `1.151.0` | [`vscode-js-debug.nix`](modules/packages/vscode-js-debug.nix) uses the [standalone DAP release](https://github.com/microsoft/vscode-js-debug/releases) |
 | Outline Manager | `1.23.0` | [`outline-manager.nix`](modules/packages/outline-manager.nix); mutable download URL |
@@ -107,11 +107,8 @@ Home Manager. It uses its bundled Codex backend
 independently of any separately installed terminal CLI. It shares the upstream
 Codex user profile, so fully exit the official ChatGPT app before launching it.
 
-Home Manager temporarily skips **OpenCode (Rune)**. To reinstall it on
-`x86_64-linux`, set `enableRune = true;` in
-[`gui-dev-tools.nix`](modules/homeModules/gui-dev-tools.nix) and switch Home Manager.
-Rune and the terminal CLI [share a background service](https://github.com/anomalyco/opencode-rune/blob/dev/docs/trying-opencode-rune.md).
-When their CLI versions differ, starting either can replace the running service.
+The `oung` profile uses the official **OpenCode Desktop** AppImage with its
+bundled CLI. Launch it with `opencode-desktop` or the **OpenCode** desktop entry.
 
 To update pins:
 
