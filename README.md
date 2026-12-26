@@ -98,7 +98,7 @@ the linked Nix files and lock file are the source of truth.
 | ZedBrains Mono | `1.0` label | [`zedbrains-mono.nix`](modules/packages/zedbrains-mono.nix); font files are bundled locally |
 | soulseek-rs | `22.0.0` | [`soulseek-rs.nix`](modules/packages/soulseek-rs.nix); installed by the `oung` Home Manager profile |
 | Yazi full-border plugin | commit `1ef5fe0` | [`cli-utils-module.nix`](modules/homeModules/cli-utils-module.nix) |
-| Yazi Starship plugin | commit `ea92cf4` | [`cli-utils-module.nix`](modules/homeModules/cli-utils-module.nix) |
+| Yazi Starship plugin | commit `db3526e` | [`cli-utils-module.nix`](modules/homeModules/cli-utils-module.nix) |
 
 [`gui-dev-tools.nix`](modules/homeModules/gui-dev-tools.nix) installs the pinned
 [`ilysenko/codex-desktop-linux`](https://github.com/ilysenko/codex-desktop-linux)
