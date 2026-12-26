@@ -12,7 +12,7 @@
       packages = lib.optionalAttrs (system == "x86_64-linux") {
         claude-desktop =
           let
-            version = "19.9903.0";
+            version = "20.3155.1";
 
             runtimeLibraries = with pkgs; [
               libGL
@@ -32,7 +32,7 @@
 
               src = pkgs.fetchurl {
                 url = "https://downloads.claude.ai/claude-desktop/apt/stable/pool/main/c/claude-desktop/claude-desktop_${version}_amd64.deb";
-                hash = "sha256-QaN3wY5uU84Ct/e3olM/FQwVYTy1m3qWC9qfg5qGKKw=";
+                hash = "sha256-tBgsN6OKmKSLSODVePSlr5fsaZT53FkKNIfuDsQnaoI=";
               };
 
               nativeBuildInputs = with pkgs; [
