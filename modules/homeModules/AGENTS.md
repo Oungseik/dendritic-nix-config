@@ -29,7 +29,7 @@ Define reusable user-level applications, desktop behavior, themes, shells, and t
 - `niri-module.nix` owns declarative Niri settings, generated KDL validation, keybindings, window rules, layout, and GNOME/GTK/GNOME Keyring portal routing.
 - `theme.nix` owns shared GTK/Qt styling, per-user fontconfig, and the 24px Bibata Modern Ice pointer default; it installs Roboto and the Noto Sans Thai/Myanmar subsets, keeps Roboto as the primary sans-serif with Thai/Myanmar fallback, supplies Myanmar fallback for explicit Roboto requests (including Zed UI), and supplies Thai/Myanmar fallback for ZedBrainsMono requests. Qt 5/6 general fonts inherit GTK's font family and size.
 - `terminal-module.nix` owns Kitty and Ghostty settings and installs the local ZedBrains Mono package. Kitty maps the Thai and Myanmar (including Extended-A/B) Unicode blocks to their Noto Sans families without a cell-height override and keeps programming ligatures enabled. Ghostty uses Kanagawa Wave, 14pt ZedBrains Mono, 90% background opacity, a non-blinking cursor, and a discrete mouse-wheel multiplier of `1`; it unbinds `Ctrl+Shift+H/L/X/Z/G` for terminal applications.
-- `television-module.nix` owns the Television fuzzy finder; it ships no shell integration because Atuin owns shell history and search.
+- `television-module.nix` selects the precompiled `packages.television` for `oung` through `programs.television.package`. Keep shell history and search with Atuin.
 - `tmux-module.nix` owns Tmux configuration and installs the local Airmux session manager package.
 - `developmentEnvironments/` is delegated to its child DOX.
 - Enablement and ordering remain owned by the profiles under `../home/`.

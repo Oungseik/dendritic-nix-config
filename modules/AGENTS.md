@@ -11,7 +11,7 @@ Implement flake outputs as composable feature modules discovered recursively by 
 - `hosts/` composes NixOS systems: `shared.nix` owns reusable host settings, while each host owns its hostname, user accounts, hardware, filesystems, interface-specific firewall rules, and state version.
 - `nixosModules/` owns reusable system features. Its Niri feature provides `xwayland-satellite` for on-demand X11 compatibility. Its Waydroid feature enables containerized Android apps with nftables networking for current kernels.
 - `hongsawatoi` and `suvannabhumi` compose `nixosModules.gaming` for native and 32-bit graphics and GameMode. Importing this module also loads `ntsync` at boot for compatible Wine and Proton runners. The standalone `oung` profile composes `homeModules.gaming` for emulators and Windows game launchers. The user activates gaming changes on their machines.
-- `packages/` owns custom package outputs, including Airmux, Claude Desktop, the OpenCode Desktop and Outline Manager AppImage wrappers, the soulseek-rs static musl binary, the gruvbox-plus icon pack, and the locally bundled four-face ZedBrains Mono font family.
+- `packages/` owns custom package outputs, including Airmux, Claude Desktop, the OpenCode Desktop and Outline Manager AppImage wrappers, the soulseek-rs and Television static musl binaries, the gruvbox-plus icon pack, and the locally bundled four-face ZedBrains Mono font family.
 - `homeModules/` is delegated to its child DOX.
 
 ## Local Contracts
@@ -44,6 +44,7 @@ Implement flake outputs as composable feature modules discovered recursively by 
 - The standalone `chan` profile targets `/home/chan` on `x86_64-linux`. It composes Hyprland with the same `homeModules.noctalia` settings as `oung`. It imports `homeModules.browsers`, permits only `google-chrome` as an unfree Home Manager package, and enables Zed directly without Vim mode. It composes `homeModules.neovimTools` without Oung’s personal Neovim checkout or Neovide.
 - The `khinlapyaewon` profile targets `aarch64-darwin` and `/Users/khinlapyaewon`. It composes the shared CLI tools, password managers, terminal, Tmux, and Zsh features, installs Neovim, and enables the macOS Ghostty binary.
 - `packages.airmux` uses `Oungseik/airmux` for `init` and `clean`. Pin the static musl release binaries for x86_64 and aarch64 Linux; build the corresponding commit from source on macOS. Update both binary hashes and the macOS version, revision, source hash, and `cargoHash` together.
+- `packages.television` installs the upstream x86-64 Linux musl `tv` binary and manual. Use the same release tag for channel definitions and shell templates only; update both hashes together without compiling Rust.
 - `packages.opencode-desktop` wraps the official `anomalyco/opencode` x86-64 Linux AppImage with its bundled CLI and icons. Pin the release version and SHA-256 together. Keep the desktop entry targeting `opencode-desktop %u` to avoid invoking a separate `opencode` CLI.
 - `packages.outline-manager` wraps the x86-64 AppImage with its desktop launcher and icon. The upstream stable URL is mutable; update the package version and fixed hash together.
 - `packages.vscode-js-debug` wraps Microsoft's standalone `js-debug-dap-v<version>.tar.gz` with Node.js from shared Nixpkgs. Update the release version and archive hash together in `packages/vscode-js-debug.nix`.
@@ -66,6 +67,7 @@ Implement flake outputs as composable feature modules discovered recursively by 
 - After a kernel change on `hongsawatoi`, verify `modinfo -n msi-ec` resolves under `updates/` and `udevadm info -q property /sys/class/power_supply/BAT1` includes `CHARGE_LIMIT=70,80`. Expect `/sys/module/msi_ec/taint` to report `O` (out-of-tree), not `E` (unverified).
 - Run `nix run .#airmux -- --help` and confirm `init` and `clean` are listed after an Airmux update.
 - Run `nix run .#opencode-desktop -- --version` on x86-64 Linux after updating OpenCode Desktop.
+- Run `nix run .#television -- --version` on x86-64 Linux after updating Television.
 - Run `nix build --no-link .#vscode-js-debug` to check the packaged `js-debug` launcher after a debugger update.
 - Run `just check oung` and `just check chan` for Linux Home Manager changes.
 - Run `just check khinlapyaewon` on macOS for changes to that profile.
