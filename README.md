@@ -90,7 +90,7 @@ the linked Nix files and lock file are the source of truth.
 | Claude Desktop | `19.9903.0` | [`claude-desktop.nix`](modules/packages/claude-desktop.nix) |
 | Codex Desktop | `26.1215.41732`, flake commit `278b06b` | `codex-desktop-linux` in [`flake.lock`](flake.lock), installed by [`gui-dev-tools.nix`](modules/homeModules/gui-dev-tools.nix) |
 | OpenCode Desktop | [`2.6.7`](https://github.com/anomalyco/opencode/releases/tag/v2.6.7) Linux x86-64 AppImage | [`opencode-desktop.nix`](modules/packages/opencode-desktop.nix) |
-| Airmux | `0.2.3-unstable-2026-09-12`, commit `77832c6` | [`airmux.nix`](modules/packages/airmux.nix); personal fork |
+| Airmux | Linux: [`linux-0.2.3`](https://github.com/Oungseik/airmux/releases/tag/linux-0.2.3) binaries; macOS: `0.2.3-unstable-2026-09-12`, commit `77832c6` | [`airmux.nix`](modules/packages/airmux.nix) |
 | vscode-js-debug | `1.151.0` | [`vscode-js-debug.nix`](modules/packages/vscode-js-debug.nix) uses the [standalone DAP release](https://github.com/microsoft/vscode-js-debug/releases) |
 | Outline Manager | `1.23.0` | [`outline-manager.nix`](modules/packages/outline-manager.nix); mutable download URL |
 | Gruvbox Plus icons | `6.7.0` | [`gruvybox-plus.nix`](modules/packages/gruvybox-plus.nix) |
@@ -117,8 +117,9 @@ To update pins:
 - Update Codex Desktop with `nix flake update codex-desktop-linux`, then switch
   Home Manager; no NixOS rebuild is needed for this package.
 - For the other fetched packages and plugins, update the version or commit and
-  the corresponding source hash in the linked file. Airmux also needs its
-  `cargoHash` updated. Outline's mutable URL may stop matching its pinned hash.
+  the corresponding source hash in the linked file. For Airmux, pin both Linux
+  binary hashes and the matching macOS source revision, version, source hash,
+  and `cargoHash`. Outline's mutable URL may stop matching its pinned hash.
 - Run the [checks below](#check) and apply changes using the order above.
 
 ## SSH from Termux
