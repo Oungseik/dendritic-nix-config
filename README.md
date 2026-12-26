@@ -88,7 +88,7 @@ the linked Nix files and lock file are the source of truth.
 | Package or plugin | Current pin | Where to update it |
 | --- | --- | --- |
 | Claude Desktop | `20.3155.1` | [`claude-desktop.nix`](modules/packages/claude-desktop.nix) |
-| Codex Desktop | `26.1215.41732`, flake commit `278b06b` | `codex-desktop-linux` in [`flake.lock`](flake.lock), installed by [`gui-dev-tools.nix`](modules/homeModules/gui-dev-tools.nix) |
+| Codex Desktop | `26.1218.51550`, flake commit `55f3451` | `codex-desktop-linux` in [`flake.lock`](flake.lock), installed by [`gui-dev-tools.nix`](modules/homeModules/gui-dev-tools.nix) |
 | OpenCode Desktop | [`2.6.7`](https://github.com/anomalyco/opencode/releases/tag/v2.6.7) Linux x86-64 AppImage | [`opencode-desktop.nix`](modules/packages/opencode-desktop.nix) |
 | Airmux | Linux: [`linux-0.2.3`](https://github.com/Oungseik/airmux/releases/tag/linux-0.2.3) binaries; macOS: `0.2.3-unstable-2026-09-12`, commit `77832c6` | [`airmux.nix`](modules/packages/airmux.nix) |
 | Television | [`0.15.9`](https://github.com/alexpasmantier/television/releases/tag/0.15.9) x86-64 Linux musl binary | [`television.nix`](modules/packages/television.nix); update the archive and asset hashes together |
