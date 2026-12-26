@@ -10,14 +10,14 @@
         soulseek-rs =
           let
             pname = "soulseek-rs";
-            version = "21.0.0";
+            version = "22.0.0";
           in
           pkgs.stdenvNoCC.mkDerivation {
             inherit pname version;
 
             src = pkgs.fetchurl {
               url = "https://github.com/michel/soulseek-rs/releases/download/v${version}/soulseek-rs-v${version}-x86_64-unknown-linux-musl.tar.gz";
-              hash = "sha256-Eov61JV2iqrksetkLt3qGp+6w/CveuGj7ec1n/HAxYc=";
+              hash = "sha256-u5owAXTB9s6O5ldWn0XRnOhxIClSUqlVwTmDxSn/RuI=";
             };
 
             # The archive contains bare files, no top-level directory.

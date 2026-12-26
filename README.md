@@ -96,7 +96,7 @@ the linked Nix files and lock file are the source of truth.
 | Outline Manager | `1.23.0` | [`outline-manager.nix`](modules/packages/outline-manager.nix); mutable download URL |
 | Gruvbox Plus icons | `6.7.0` | [`gruvybox-plus.nix`](modules/packages/gruvybox-plus.nix) |
 | ZedBrains Mono | `1.0` label | [`zedbrains-mono.nix`](modules/packages/zedbrains-mono.nix); font files are bundled locally |
-| soulseek-rs | `21.0.0` | [`soulseek-rs.nix`](modules/packages/soulseek-rs.nix); installed by the `oung` Home Manager profile |
+| soulseek-rs | `22.0.0` | [`soulseek-rs.nix`](modules/packages/soulseek-rs.nix); installed by the `oung` Home Manager profile |
 | Yazi full-border plugin | commit `1ef5fe0` | [`cli-utils-module.nix`](modules/homeModules/cli-utils-module.nix) |
 | Yazi Starship plugin | commit `ea92cf4` | [`cli-utils-module.nix`](modules/homeModules/cli-utils-module.nix) |
 
