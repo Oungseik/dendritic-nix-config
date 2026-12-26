@@ -13,6 +13,7 @@ Keep Hyprland behavior editable without rebuilding Home Manager.
 ## Local Contracts
 
 - Use the Lua API of the shared Nixpkgs Hyprland. Load Noctalia on `hyprland.start`, not on configuration reload.
+- Enable natural touchpad scrolling to match Niri.
 - `Mod+H/L` cycles backward/forward within the workspace; `Mod+Tab` cycles forward. Directional window and monitor shortcuts use `H/L` only; leave `J/K` unbound.
 - `Mod+N` toggles the note scratchpad. When created empty, it opens `$EDITOR` in Kitty in `~/Notes`. Moving a window there must not launch another editor.
 
