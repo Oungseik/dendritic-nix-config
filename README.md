@@ -13,6 +13,16 @@ sudo nixos-rebuild switch --flake .#hongsawatoi
 home-manager switch --flake .#oung
 ```
 
+Both Linux users (`oung` and `chan`) need a checkout at `~/nix` (lowercase).
+When renaming an existing checkout, leave a symlink at the old path so active
+links keep working until you switch Home Manager from `~/nix`.
+
+Home Manager links Noctalia's settings to `~/nix/config/noctalia/state/settings.toml`.
+Noctalia reads wallpapers directly from [`~/nix/assets/wallpapers/`](assets/wallpapers/).
+To share a wallpaper, commit the image and settings together. Use `~/` rather
+than an absolute home path so the settings work for both users. Once the
+settings link is in place, pull updates without rebuilding Home Manager.
+
 On `khinlapyaewon`'s MacBook Neo, install Nix with flakes enabled and run the
 following from the repository. In a Git checkout, Nix includes only tracked files.
 
@@ -47,10 +57,7 @@ The host module includes the machine's generated hardware configuration. [Host m
 
 `ramannadesa` comes from Rāmaññadesa, “land of the Mon.” `chan@ramannadesa`
 uses SDDM, Hyprland, and Noctalia v5. The [host](modules/hosts/ramannadesa.nix)
-includes the VivoBook’s generated hardware configuration. Both Linux users
-share the same Noctalia settings via `~/Nix/config/noctalia/state/settings.toml`.
-Keep the checkout at `~/Nix` for each user. UI edits write to that checkout;
-share updates through Git.
+includes the VivoBook’s generated hardware configuration.
 
 1. For a fresh installation, verify the ext4 root, VFAT boot, and swap UUIDs
    against `lsblk -f` on the VivoBook. If the disk layout changed, regenerate
@@ -63,9 +70,6 @@ share updates through Git.
 3. After boot, log in as `chan` on a TTY and run `home-manager switch --flake .#chan`
    from the checkout before starting Hyprland in SDDM. `Super+Return` opens
    Kitty, `Super+P` opens Noctalia's launcher, and `Super+Shift+Delete` locks.
-4. Copy `wallhaven-2y2wg6_1920x1080.png` to Chan's `~/Pictures/Wallpapers/`.
-   The image is not in the repository. Noctalia resolves the wallpaper and
-   `~/Pictures/Screenshots` relative to each user's home automatically.
 
 For later system changes use `sudo nixos-rebuild switch --flake .#ramannadesa`
 first. Home Manager-only changes need only the `chan` switch.
@@ -75,7 +79,7 @@ VivoBook’s current address with `ip -br -4 addr show wlo1` and connect from
 the other machine with `ssh chan@<address>`.
 
 Edit [Hyprland’s Lua settings](config/hyprland/hyprland.lua) directly. Home
-Manager links `~/.config/hypr/live` to `~/Nix/config/hyprland` and generates
+Manager links `~/.config/hypr/live` to `~/nix/config/hyprland` and generates
 `~/.config/hypr/hyprland.lua` for the systemd session hooks and loader.
 Lua edits need no rebuild. Run `Hyprland --verify-config` after activation to
 check the whole configuration, or `hyprctl reload` in a running session to

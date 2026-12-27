@@ -2,7 +2,7 @@
 {
   flake.homeModules.hyprland = { config, ... }: {
     xdg.configFile."hypr/live".source =
-      config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/Nix/config/hyprland";
+      config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nix/config/hyprland";
 
     wayland.windowManager.hyprland = {
       enable = true;

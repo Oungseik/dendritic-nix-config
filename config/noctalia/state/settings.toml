@@ -235,21 +235,21 @@ source = "builtin"
 wallpaper_scheme = "m3-content"
 
 [wallpaper]
-directory = "~/Pictures/Wallpapers"
-directory_dark = "~/Pictures/Wallpapers"
-directory_light = "~/Pictures/Wallpapers"
+directory = "~/nix/assets/wallpapers"
+directory_dark = "~/nix/assets/wallpapers"
+directory_light = "~/nix/assets/wallpapers"
 
 [wallpaper.default]
-path = "/home/oung/Pictures/Wallpapers/wallhaven_je5wxm.jpg"
+path = "~/nix/assets/wallpapers/wallhaven_je5wxm.png"
 
 [wallpaper.last]
-path = "/home/oung/Pictures/Wallpapers/wallhaven_je5wxm.jpg"
+path = "~/nix/assets/wallpapers/wallhaven_je5wxm.png"
 
 [wallpaper.monitors.HDMI-A-1]
-path = "/home/oung/Pictures/Wallpapers/wallhaven_je5wxm.jpg"
+path = "~/nix/assets/wallpapers/wallhaven_je5wxm.png"
 
 [wallpaper.monitors.eDP-1]
-path = "/home/oung/Pictures/Wallpapers/wallhaven_je5wxm.jpg"
+path = "~/nix/assets/wallpapers/wallhaven_je5wxm.png"
 
 [weather]
 enabled = false
