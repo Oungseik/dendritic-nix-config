@@ -49,7 +49,7 @@ Home Manager configuration, so existing settings there can override it.
 
 The host module includes the machine's generated hardware configuration. [Host module](modules/hosts/suvannabhumi.nix)
 
-1. Declare the intended user's account in the host module and confirm that `system.stateVersion` matches the first installation release. The host already allows incoming SSH on `wlp194s0` Wi-Fi.
+1. Declare the intended user's account in the host module and confirm that `system.stateVersion` matches the first installation release. The firewall permits SSH on `wlp194s0` Wi-Fi, but the [SSH listener starts on demand](#remote-development-from-the-macbook-neo).
 2. Run `just check-nixos`. With the configured root and boot partitions mounted at `/mnt` and `/mnt/boot`, install with `sudo nixos-install --flake .#suvannabhumi`.
 3. After boot, apply system changes with `sudo nixos-rebuild switch --flake .#suvannabhumi`. If the chosen user is `oung`, run `home-manager switch --flake .#oung`. For another user, configure a Home Manager profile for their Linux account.
 
@@ -132,8 +132,28 @@ To update pins:
 
 ## Remote development from the MacBook Neo
 
-Choose the route on the Mac. Both use the same SSH key, pinned ThinkPad
-host key and `oung` account. There is no automatic fallback.
+On the ThinkPad, run `tv access` as `oung`. The preview shows current status
+without authentication. Select one mode with Enter; changes use normal `sudo`.
+
+| ThinkPad action | SSH listener | Avahi (`.local`) | Cloudflare tunnel |
+| --- | --- | --- | --- |
+| Start Local Access | On | On | Off |
+| Start Remote Access | On | Off | On |
+| Start Both | On | On | On |
+| Stop All (also the boot default) | Off | Off | Off |
+
+A new tunnel has 30 seconds to connect to Cloudflare. If startup fails,
+`tv access` stops the routes it just started and keeps the previous ones.
+The picker asks before stopping an active tunnel, even in a resumed tmux
+pane. Confirming disconnects Cloudflare SSH sessions. Stopping the listener
+does not terminate existing direct SSH sessions. Remote mode disables mDNS,
+not SSH by Wi-Fi IP.
+
+The services survive desktop logout. **Rebooting leaves remote access off**
+until someone starts it locally.
+
+Choose the matching route on the Mac. Both use the same SSH key, pinned
+ThinkPad host key and `oung` account. There is no automatic fallback.
 
 | Connection | Shell only | Shell with development ports |
 | --- | --- | --- |
@@ -161,17 +181,19 @@ the Nix store. If restoring the machine, obtain the token for `suvannabhumi`
 from Cloudflare's tunnel dashboard or `cf tunnels token get <tunnel-id>`.
 Store only the raw token, without quotes. The systemd service skips startup
 if the file is missing or empty and loads it as a runtime credential.
+Apply the change **locally** because switching can interrupt remote access.
 
 ```sh
 sudo nixos-rebuild switch --flake .#suvannabhumi
 home-manager switch --flake .#oung
-systemctl status avahi-daemon cloudflared-suvannabhumi
+tv access  # Select Start Both to test both routes
+systemctl status sshd avahi-daemon cloudflared-suvannabhumi
 ip -br -4 addr show wlp194s0
 ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub
 ```
 
-After installing or rotating a token, run
-`sudo systemctl restart cloudflared-suvannabhumi`. Check
+After rotating a token, run
+`sudo systemctl try-restart cloudflared-suvannabhumi` to reload it only if running. Check
 `journalctl -u cloudflared-suvannabhumi -n 30` and `cf tunnels list` for
 connectivity. Only `oung` can log in through the tunnel, by SSH key.
 
@@ -204,10 +226,12 @@ in the browser and expect `suvannabhumi`.
 
 ### Daily use
 
-Leave the ThinkPad plugged in with a live Internet connection. **Lock it
-manually** (`Super+Shift+Delete`) before leaving. On AC power closing the lid
+Before leaving, select **Start Remote Access** or **Start Both** in `tv access`
+and test the connection from the Mac. Leave the ThinkPad plugged in with a
+live Internet connection. **Lock it manually** (`Super+Shift+Delete`) before
+leaving. On AC power closing the lid
 no longer suspends it; battery behavior is unchanged. Test with the lid closed
-before traveling.
+before traveling. Select **Stop All** when finished.
 
 Use `ssh-home-dev-lan` on the same Wi-Fi or `ssh home-dev` remotely.
 Close the previous development session before switching routes: both bind

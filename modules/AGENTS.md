@@ -28,7 +28,8 @@ Implement flake outputs as composable feature modules discovered recursively by 
 - The `hongsawatoi` host enables SSH with password or key login for `oung`, denies root login, and exposes port 22 through the firewall only on its `wlp1s0` Wi-Fi interface. Keep optional tablet public keys in `~oung/.ssh/authorized_keys` outside the Nix store.
 - Keep `power-profiles-daemon` available on all NixOS hosts for manual profile selection. Do not set or hold a profile at startup or on charger or battery events. UPower charge limits are independent.
 - `hosts/suvannabhumi.nix` contains the machine's generated ext4 root, VFAT boot, and swap configuration, registers `oung`, and permits inbound SSH (TCP 22) and mDNS (UDP 5353) only on its `wlp194s0` Wi-Fi interface. Restrict Avahi's `suvannabhumi.local` address publication to that interface; leave global firewall opening and user service publishing disabled. The name differs from `hongsawatoi` because the Wi-Fi card sits on PCI bus `c2`; verify with `ip -br link` on the target host before scoping interface rules.
-- `cloudflared-suvannabhumi` runs the remotely managed `suvannabhumi` tunnel using systemd `LoadCredential` from `~oung/.config/cloudflared/suvannabhumi.token` outside the flake. Route only `ssh.mondevhub.com` to `127.0.0.2:22` behind owner-only Cloudflare Access and connector token validation. Require SSH key login as `oung` there; preserve Wi-Fi login and keep V2Ray independent.
+- Keep `suvannabhumi` access off at boot, including socket activation. Avahi (LAN) and Cloudflare (remote) each require `sshd.service`; stop the listener and Avahi socket when unneeded. Start either or both routes through `tv access` as `oung`. Keep the other hosts' SSH startup independent.
+- `cloudflared-suvannabhumi` runs the remotely managed `suvannabhumi` tunnel using systemd `LoadCredential` from `~oung/.config/cloudflared/suvannabhumi.token` outside the flake. Wait for the connector's `READY=1` notification with a 30-second startup timeout. Route only `ssh.mondevhub.com` to `127.0.0.2:22` behind owner-only Cloudflare Access and connector token validation. Require SSH key login as `oung` there; preserve Wi-Fi login and keep V2Ray independent.
 - `suvannabhumi` ignores lid closure on external power for remote work and provides `ghostty.terminfo` for the Mac. Keep battery lid behavior unchanged.
 - `hongsawatoi`, `suvannabhumi`, and `ramannadesa` each select `pkgs.linuxPackages_latest` from the flake's pinned nixpkgs.
 - On `hongsawatoi` and `suvannabhumi`, use `sensors` from `lm_sensors` to read sensors exposed by the kernel.
@@ -75,7 +76,8 @@ Implement flake outputs as composable feature modules discovered recursively by 
 - Run `just check oung` and `just check chan` for Linux Home Manager changes.
 - Run `just check khinlapyaewon` on macOS for changes to that profile.
 - For Mac SSH changes, compare `ssh -G home-dev` and `ssh -G home-dev-lan` for identical forwards and host-key checks but distinct routes. On shared Wi-Fi test `ssh suvannabhumi-lan hostname` and a browser preview with `ssh-home-dev-lan`.
-- For Cloudflare access changes, check `cf tunnels list`, confirm unauthenticated HTTPS at `ssh.mondevhub.com` redirects to Access, and test `ssh suvannabhumi hostname` and a browser preview over the hotspot with V2Ray enabled.
+- On `suvannabhumi`, verify `sshd`, `avahi-daemon`, `avahi-daemon.socket`, and `cloudflared-suvannabhumi` are inactive after boot and **Stop All**. Test the [access modes](../README.md#remote-development-from-the-macbook-neo) locally before relying on remote access. In an isolated VM, check failed tunnel starts with missing and invalid credentials both from off and with LAN active.
+- For Cloudflare access changes, start remote access, check `cf tunnels list`, confirm unauthenticated HTTPS at `ssh.mondevhub.com` redirects to Access, and test `ssh suvannabhumi hostname` and a browser preview over the hotspot with V2Ray enabled.
 
 ## Child DOX Index
 

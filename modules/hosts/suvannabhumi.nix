@@ -33,6 +33,23 @@
         allowedUDPPorts = [ 5353 ];
       };
 
+      # Only the two manually started access routes need the SSH listener.
+      systemd.services.sshd = {
+        wantedBy = lib.mkForce [ ];
+        unitConfig.StopWhenUnneeded = true;
+      };
+
+      # Avahi requires its socket. Do not leave it available for reactivation.
+      systemd.sockets.avahi-daemon = {
+        wantedBy = lib.mkForce [ ];
+        unitConfig.StopWhenUnneeded = true;
+      };
+      systemd.services.avahi-daemon = {
+        wantedBy = lib.mkForce [ ];
+        requires = [ "sshd.service" ];
+        after = [ "sshd.service" ];
+      };
+
       # Advertise suvannabhumi.local on Wi-Fi, not on VPN or container interfaces.
       services.avahi = {
         enable = true;
@@ -58,7 +75,7 @@
       # Cloudflare manages the ingress rules; only the connector token lives here.
       systemd.services.cloudflared-suvannabhumi = {
         description = "Cloudflare Tunnel for SSH to suvannabhumi";
-        wantedBy = [ "multi-user.target" ];
+        requires = [ "sshd.service" ];
         after = [
           "network-online.target"
           "sshd.service"
@@ -66,6 +83,9 @@
         wants = [ "network-online.target" ];
         unitConfig.ConditionFileNotEmpty = tunnelToken;
         serviceConfig = {
+          # cloudflared sends READY=1 after its first tunnel connection.
+          Type = "notify";
+          TimeoutStartSec = "30s";
           DynamicUser = true;
           ProtectHome = true;
           LoadCredential = "token:${tunnelToken}";
