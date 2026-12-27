@@ -6,6 +6,7 @@
       self.nixosModules.sharedHost
       self.nixosModules.kernelModuleCertificates
       self.nixosModules.desktop
+      self.nixosModules.bluetoothOnDemand
       self.nixosModules.sddmWayland
       self.nixosModules.niri
       self.nixosModules.gaming

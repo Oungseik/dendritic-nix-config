@@ -36,7 +36,8 @@ Implement flake outputs as composable feature modules discovered recursively by 
 - On `hongsawatoi` and `suvannabhumi`, use `sensors` from `lm_sensors` to read sensors exposed by the kernel.
 - On `hongsawatoi`, load `config.boot.kernelPackages.msi-ec` for EC firmware `155LEMS1.106`. Noctalia's charge-threshold switch enables the `BAT1` UPower preset (70% start, 80% stop).
 - Waydroid is disabled on `suvannabhumi`.
-- On `suvannabhumi`, set BlueZ `General.KernelExperimental` to the ISO socket UUID only for LE Audio. Keep Classic Bluetooth input devices subject to bonding.
+- `nixosModules.desktop` provides BlueZ and Blueman. In the same `desktop-module.nix`, `nixosModules.bluetoothOnDemand` keeps the radio off at boot and skips the login applet while allowing D-Bus activation.
+- `suvannabhumi` selects `nixosModules.bluetoothOnDemand`. Set BlueZ `General.KernelExperimental` to the ISO socket UUID only for LE Audio. Keep Classic Bluetooth input devices subject to bonding.
 - On `suvannabhumi`, the UPower preset for `BAT0` starts charging below 75% and stops at 80%. Noctalia's charge-threshold switch enables the preset.
 - `hosts/ramannadesa.nix` registers only `chan` and uses SDDM, Hyprland, and NetworkManager without the development ports or custom DNS in `nixosModules.networking`. Allow SSH on TCP port 22 only through its `wlo1` Wi-Fi interface. Keep its generated Intel hardware settings and UUIDs for ext4 root, VFAT boot, and swap inline and specific to the VivoBook.
 - On `ramannadesa`, disable Wi-Fi power saving in the host’s NetworkManager settings to avoid latency spikes on the Realtek RTL8821CE.
@@ -53,7 +54,7 @@ Implement flake outputs as composable feature modules discovered recursively by 
 - `packages.opencode-desktop` wraps the official `anomalyco/opencode` x86-64 Linux AppImage with its bundled CLI and icons. Pin the release version and SHA-256 together. Keep the desktop entry targeting `opencode-desktop %u` to avoid invoking a separate `opencode` CLI.
 - `packages.outline-manager` wraps the x86-64 AppImage with its desktop launcher and icon. The upstream stable URL is mutable; update the package version and fixed hash together.
 - `packages.vscode-js-debug` wraps Microsoft's standalone `js-debug-dap-v<version>.tar.gz` with Node.js from shared Nixpkgs. Update the release version and archive hash together in `packages/vscode-js-debug.nix`.
-- `nixosModules.throne` enables Throne with TUN support on `ramannadesa`. `hongsawatoi` and `suvannabhumi` use `nixosModules.vpn`, which imports `nixosModules.throne` and adds Outline Manager and sshuttle.
+- `nixosModules.throne` enables Throne with TUN support on `ramannadesa`. `hongsawatoi` and `suvannabhumi` use `nixosModules.vpn`, which imports `nixosModules.throne` and adds Outline Manager and sshuttle. Preserve `oung`’s app-managed Throne login autostart on `suvannabhumi` for internet access.
 
 ## Work Guidance
 
