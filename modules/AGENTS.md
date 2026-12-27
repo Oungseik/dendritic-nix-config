@@ -27,7 +27,9 @@ Implement flake outputs as composable feature modules discovered recursively by 
 - `hosts/shared.nix` schedules weekly Nix garbage collection on all hosts. Express the seven-day generation cutoff as `--delete-older-than 7d`.
 - The `hongsawatoi` host enables SSH with password or key login for `oung`, denies root login, and exposes port 22 through the firewall only on its `wlp1s0` Wi-Fi interface. Keep optional tablet public keys in `~oung/.ssh/authorized_keys` outside the Nix store.
 - Keep `power-profiles-daemon` available on all NixOS hosts for manual profile selection. Do not set or hold a profile at startup or on charger or battery events. UPower charge limits are independent.
-- `hosts/suvannabhumi.nix` contains the machine's generated ext4 root, VFAT boot, and swap configuration, registers `oung`, and opens port 22 through the firewall only on its `wlp194s0` Wi-Fi interface. The name differs from `hongsawatoi` because the Wi-Fi card sits on PCI bus `c2`; verify with `ip -br link` on the target host before scoping interface rules.
+- `hosts/suvannabhumi.nix` contains the machine's generated ext4 root, VFAT boot, and swap configuration, registers `oung`, and permits inbound TCP 22 through the firewall only on its `wlp194s0` Wi-Fi interface. The name differs from `hongsawatoi` because the Wi-Fi card sits on PCI bus `c2`; verify with `ip -br link` on the target host before scoping interface rules.
+- `cloudflared-suvannabhumi` runs the remotely managed `suvannabhumi` tunnel using systemd `LoadCredential` from `~oung/.config/cloudflared/suvannabhumi.token` outside the flake. Route only `ssh.mondevhub.com` to `127.0.0.2:22` behind owner-only Cloudflare Access and connector token validation. Require SSH key login as `oung` there; preserve Wi-Fi login and keep V2Ray independent.
+- `suvannabhumi` ignores lid closure on external power for remote work and provides `ghostty.terminfo` for the Mac. Keep battery lid behavior unchanged.
 - `hongsawatoi`, `suvannabhumi`, and `ramannadesa` each select `pkgs.linuxPackages_latest` from the flake's pinned nixpkgs.
 - On `hongsawatoi` and `suvannabhumi`, use `sensors` from `lm_sensors` to read sensors exposed by the kernel.
 - On `hongsawatoi`, load `config.boot.kernelPackages.msi-ec` for EC firmware `155LEMS1.106`. Noctalia's charge-threshold switch enables the `BAT1` UPower preset (70% start, 80% stop).
@@ -43,6 +45,7 @@ Implement flake outputs as composable feature modules discovered recursively by 
 - The `oung` profile exposes `~/.local/bin` on the shell path, installs `soulseek-rs`, and composes Niri with Noctalia v5.
 - The standalone `chan` profile targets `/home/chan` on `x86_64-linux`. It composes Hyprland with the same `homeModules.noctalia` settings as `oung`. It imports `homeModules.browsers`, permits only `google-chrome` as an unfree Home Manager package, and enables Zed directly without Vim mode. It composes `homeModules.neovimTools` without Oung’s personal Neovim checkout or Neovide.
 - The `khinlapyaewon` profile targets `aarch64-darwin` and `/Users/khinlapyaewon`. It composes the shared CLI tools, password managers, terminal, Tmux, and Zsh features, installs Neovim, and enables the macOS Ghostty binary. Compose `homeModules.bun` without the rest of the JavaScript toolchain.
+- `home/khinlapyaewon.nix` manages `~/.ssh/config` and includes `config.local` for private overrides. Both `ssh suvannabhumi` and `ssh home-dev` use the pinned `cloudflared access ssh` proxy, verify the ThinkPad's pinned host key and open a normal shell. Only `home-dev` forwards loopback ports 3000, 4173, 5173, 6006 and 8080. Never start or attach tmux from SSH; leave that to the project's Nix shell workflow. Keep the [setup and port list](../README.md#remote-development-from-the-macbook-neo) in sync.
 - `packages.airmux` uses `Oungseik/airmux` for `init` and `clean`. Pin the static musl release binaries for x86_64 and aarch64 Linux; build the corresponding commit from source on macOS. Update both binary hashes and the macOS version, revision, source hash, and `cargoHash` together.
 - `packages.television` installs the upstream x86-64 Linux musl `tv` binary and manual. Use the same release tag for channel definitions and shell templates only; update both hashes together without compiling Rust.
 - `packages.opencode-desktop` wraps the official `anomalyco/opencode` x86-64 Linux AppImage with its bundled CLI and icons. Pin the release version and SHA-256 together. Keep the desktop entry targeting `opencode-desktop %u` to avoid invoking a separate `opencode` CLI.
@@ -71,6 +74,7 @@ Implement flake outputs as composable feature modules discovered recursively by 
 - Run `nix build --no-link .#vscode-js-debug` to check the packaged `js-debug` launcher after a debugger update.
 - Run `just check oung` and `just check chan` for Linux Home Manager changes.
 - Run `just check khinlapyaewon` on macOS for changes to that profile.
+- For remote access changes, check `cf tunnels list`, confirm unauthenticated HTTPS at `ssh.mondevhub.com` redirects to Access, and check `ssh -G home-dev` on the Mac. Test `ssh suvannabhumi hostname` and a browser preview over the hotspot with V2Ray enabled.
 
 ## Child DOX Index
 

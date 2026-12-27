@@ -27,9 +27,11 @@ and Zsh configuration. Ghostty appears in `~/Applications/Home Manager Apps`.
 If the account already uses Home Manager, keep its original `home.stateVersion`.
 
 Home Manager manages `~/.zshenv`, `~/.zprofile`, `~/.zshrc`,
-`~/.config/tmux/tmux.conf`, and `~/.config/ghostty/config`. If it reports
-conflicts on the first switch, move the existing files aside. Put interactive
-Zsh settings to keep in `~/.config/zsh/local.zsh`. On macOS, Ghostty also loads
+`~/.config/tmux/tmux.conf`, and `~/.config/ghostty/config`. The Mac profile also
+manages `~/.ssh/config`; move or merge existing SSH settings into the included
+`~/.ssh/config.local` before switching. For other first-switch conflicts,
+move the existing files aside. Put interactive Zsh settings to keep in
+`~/.config/zsh/local.zsh`. On macOS, Ghostty also loads
 files in `~/Library/Application Support/com.mitchellh.ghostty` after the
 Home Manager configuration, so existing settings there can override it.
 
@@ -37,7 +39,7 @@ Home Manager configuration, so existing settings there can override it.
 
 The host module includes the machine's generated hardware configuration. [Host module](modules/hosts/suvannabhumi.nix)
 
-1. Declare the intended user's account in the host module and confirm that `system.stateVersion` matches the first installation release. For remote login, add an SSH firewall rule scoped to the trusted network interface.
+1. Declare the intended user's account in the host module and confirm that `system.stateVersion` matches the first installation release. The host already allows incoming SSH on `wlp194s0` Wi-Fi.
 2. Run `just check-nixos`. With the configured root and boot partitions mounted at `/mnt` and `/mnt/boot`, install with `sudo nixos-install --flake .#suvannabhumi`.
 3. After boot, apply system changes with `sudo nixos-rebuild switch --flake .#suvannabhumi`. If the chosen user is `oung`, run `home-manager switch --flake .#oung`. For another user, configure a Home Manager profile for their Linux account.
 
@@ -123,6 +125,99 @@ To update pins:
   binary hashes and the matching macOS source revision, version, source hash,
   and `cargoHash`. Outline's mutable URL may stop matching its pinned hash.
 - Run the [checks below](#check) and apply changes using the order above.
+
+## Remote development from the MacBook Neo
+
+Run `ssh home-dev` on the Mac to work as `oung` on `suvannabhumi` over a
+phone hotspot. Keep Throne and V2Box on. The ThinkPad makes an outbound
+Cloudflare Tunnel connection, and the Mac uses Cloudflare Access before
+SSH verifies the ThinkPad and your Mac key. No WARP, VPS login, router port
+forwarding, or public development ports are required.
+
+### One-time setup at home
+
+**Cloudflare.** The remotely managed tunnel `suvannabhumi` serves only
+`ssh.mondevhub.com` → `ssh://127.0.0.2:22`, with `http_status:404` as the
+fallback. Keep the proxied CNAME pointed at the tunnel. Protect that exact
+hostname with a self-hosted Access application allowing only the owner's
+email via one-time PIN. Require the application's audience and team in the
+connector's Access validation. Do not expose individual development servers.
+
+**ThinkPad.** As `oung`, keep the connector token (not the account API key)
+in `~/.config/cloudflared/suvannabhumi.token`, mode `0600`, outside Git and
+the Nix store. If restoring the machine, obtain the token for `suvannabhumi`
+from Cloudflare's tunnel dashboard or `cf tunnels token get <tunnel-id>`.
+Store only the raw token, without quotes. The systemd service skips startup
+if the file is missing or empty and loads it as a runtime credential.
+
+```sh
+sudo nixos-rebuild switch --flake .#suvannabhumi
+home-manager switch --flake .#oung
+systemctl status cloudflared-suvannabhumi
+ip -br -4 addr show wlp194s0
+ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub
+```
+
+After installing or rotating a token, run
+`sudo systemctl restart cloudflared-suvannabhumi`. Check
+`journalctl -u cloudflared-suvannabhumi -n 30` and `cf tunnels list` for
+connectivity. Only `oung` can log in through the tunnel, by SSH key.
+
+**Mac.** On trusted Wi-Fi, use the ThinkPad's actual Wi-Fi IP below. If you
+already have the Mac key and authorized it on the ThinkPad, skip key creation
+and installation. To pin the host key under the alias `suvannabhumi`, compare
+the fingerprint with the ThinkPad's output **before** accepting it.
+
+```sh
+# Only for a new key (choose a passphrase):
+mkdir -p ~/.ssh
+ssh-keygen -t ed25519 -f ~/.ssh/id_ed25519_suvannabhumi
+
+# Pin the ThinkPad host key; replace the example IP:
+ssh -o HostKeyAlias=suvannabhumi -o HostKeyAlgorithms=ssh-ed25519 oung@192.168.1.42 hostname
+
+# Only if the Mac key isn't authorized yet:
+ssh -o HostKeyAlias=suvannabhumi oung@192.168.1.42 \
+  'umask 077; mkdir -p ~/.ssh; cat >> ~/.ssh/authorized_keys' \
+  < ~/.ssh/id_ed25519_suvannabhumi.pub
+```
+
+[Apply the Mac profile](#apply) from the updated checkout. Home Manager
+supplies the `cloudflared access ssh` proxy. From the hotspot, run
+`ssh suvannabhumi hostname`, complete Cloudflare sign-in in the browser and
+expect `suvannabhumi`. This shortcut opens a shell without browser forwards
+when called without a command.
+
+### Daily use
+
+Leave the ThinkPad plugged in with a live Internet connection. **Lock it
+manually** (`Super+Shift+Delete`) before leaving. On AC power closing the lid
+no longer suspends it; battery behavior is unchanged. Test with the lid closed
+before traveling.
+
+```sh
+ssh home-dev
+```
+
+This opens a normal shell with port forwarding. SSH never starts or attaches
+tmux. On the ThinkPad, `cd` into the project and enter its Nix shell before
+starting or resuming that project's tmux session.
+
+Keep the dev server, API and Storybook bound to `localhost`, not `0.0.0.0`.
+The Mac's browser uses the same URLs, including Vite's live reload:
+
+| Service | Mac URL |
+| --- | --- |
+| SvelteKit / Vite | http://localhost:5173 |
+| Vite preview | http://localhost:4173 |
+| Storybook | http://localhost:6006 |
+| API | http://localhost:3000 or http://localhost:8080 |
+
+For another port, connect with e.g. `ssh -L localhost:8000:localhost:8000 home-dev`.
+Keep the SSH session open while browsing. If a Mac port is busy, free it
+or use the plain shortcut with only the forwards you need. After a hotspot
+drop, rerun `ssh home-dev` to restore the tunnels. Processes running in tmux
+survive the disconnect; resume them through the project's Nix shell as usual.
 
 ## SSH from Termux
 

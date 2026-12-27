@@ -22,10 +22,44 @@
       modulesPath,
       ...
     }:
+    let
+      tunnelToken = "${config.users.users.oung.home}/.config/cloudflared/suvannabhumi.token";
+    in
     {
       system.stateVersion = "27.05";
       networking.hostName = "suvannabhumi";
       networking.firewall.interfaces.wlp194s0.allowedTCPPorts = [ 22 ];
+
+      # A separate loopback destination keeps tunnel authentication independent of Wi-Fi.
+      services.openssh.extraConfig = ''
+        Match LocalAddress 127.0.0.2
+          AllowUsers oung
+          AuthenticationMethods publickey
+          PasswordAuthentication no
+          AllowTcpForwarding local
+      '';
+
+      # Cloudflare manages the ingress rules; only the connector token lives here.
+      systemd.services.cloudflared-suvannabhumi = {
+        description = "Cloudflare Tunnel for SSH to suvannabhumi";
+        wantedBy = [ "multi-user.target" ];
+        after = [
+          "network-online.target"
+          "sshd.service"
+        ];
+        wants = [ "network-online.target" ];
+        unitConfig.ConditionFileNotEmpty = tunnelToken;
+        serviceConfig = {
+          DynamicUser = true;
+          ProtectHome = true;
+          LoadCredential = "token:${tunnelToken}";
+          ExecStart = "${pkgs.cloudflared}/bin/cloudflared tunnel --no-autoupdate run --token-file %d/token";
+          Restart = "always";
+          RestartSec = "10s";
+        };
+      };
+
+      services.logind.settings.Login.HandleLidSwitchExternalPower = "ignore";
 
       # Enable only the Bluetooth ISO socket required by LE Audio.
       hardware.bluetooth.settings.General.KernelExperimental = "6fbaf188-05e0-496a-9885-d6ddfdb4e03e";
@@ -36,7 +70,10 @@
       '';
 
       boot.kernelPackages = pkgs.linuxPackages_latest;
-      environment.systemPackages = [ pkgs.lm_sensors ];
+      environment.systemPackages = [
+        pkgs.ghostty.terminfo
+        pkgs.lm_sensors
+      ];
 
       users.users.oung = {
         isNormalUser = true;

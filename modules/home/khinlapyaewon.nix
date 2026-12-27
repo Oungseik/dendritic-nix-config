@@ -25,6 +25,33 @@
       enable = true;
       package = pkgs.ghostty-bin;
     };
+    programs.ssh = {
+      enable = true;
+      enableDefaultConfig = false;
+      includes = [ "config.local" ];
+      settings = {
+        "home-dev suvannabhumi" = {
+          HostName = "ssh.mondevhub.com";
+          ProxyCommand = "${pkgs.cloudflared}/bin/cloudflared access ssh --hostname %h";
+          HostKeyAlias = "suvannabhumi";
+          StrictHostKeyChecking = true;
+          User = "oung";
+          IdentityFile = "~/.ssh/id_ed25519_suvannabhumi";
+          IdentitiesOnly = true;
+          ServerAliveInterval = 15;
+        };
+        home-dev = {
+          ExitOnForwardFailure = true;
+          LocalForward = map (port: "localhost:${port} localhost:${port}") [
+            "3000"
+            "4173"
+            "5173"
+            "6006"
+            "8080"
+          ];
+        };
+      };
+    };
     programs.home-manager.enable = true;
   };
 }
