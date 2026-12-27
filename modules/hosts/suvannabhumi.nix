@@ -28,7 +28,23 @@
     {
       system.stateVersion = "27.05";
       networking.hostName = "suvannabhumi";
-      networking.firewall.interfaces.wlp194s0.allowedTCPPorts = [ 22 ];
+      networking.firewall.interfaces.wlp194s0 = {
+        allowedTCPPorts = [ 22 ];
+        allowedUDPPorts = [ 5353 ];
+      };
+
+      # Advertise suvannabhumi.local on Wi-Fi, not on VPN or container interfaces.
+      services.avahi = {
+        enable = true;
+        openFirewall = false;
+        settings = {
+          server.allow-interfaces = [ "wlp194s0" ];
+          publish = {
+            disable-publishing = false;
+            publish-addresses = true;
+          };
+        };
+      };
 
       # A separate loopback destination keeps tunnel authentication independent of Wi-Fi.
       services.openssh.extraConfig = ''

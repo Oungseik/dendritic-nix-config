@@ -25,6 +25,7 @@
       enable = true;
       package = pkgs.ghostty-bin;
     };
+    programs.zsh.shellAliases.ssh-home-dev-lan = "ssh home-dev-lan";
     programs.ssh = {
       enable = true;
       enableDefaultConfig = false;
@@ -33,6 +34,12 @@
         "home-dev suvannabhumi" = {
           HostName = "ssh.mondevhub.com";
           ProxyCommand = "${pkgs.cloudflared}/bin/cloudflared access ssh --hostname %h";
+        };
+        "home-dev-lan suvannabhumi-lan" = {
+          HostName = "suvannabhumi.local";
+          ProxyCommand = "none";
+        };
+        "home-dev suvannabhumi home-dev-lan suvannabhumi-lan" = {
           HostKeyAlias = "suvannabhumi";
           StrictHostKeyChecking = true;
           User = "oung";
@@ -40,7 +47,7 @@
           IdentitiesOnly = true;
           ServerAliveInterval = 15;
         };
-        home-dev = {
+        "home-dev home-dev-lan" = {
           ExitOnForwardFailure = true;
           LocalForward = map (port: "localhost:${port} localhost:${port}") [
             "3000"

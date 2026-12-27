@@ -132,11 +132,19 @@ To update pins:
 
 ## Remote development from the MacBook Neo
 
-Run `ssh home-dev` on the Mac to work as `oung` on `suvannabhumi` over a
-phone hotspot. Keep Throne and V2Box on. The ThinkPad makes an outbound
-Cloudflare Tunnel connection, and the Mac uses Cloudflare Access before
-SSH verifies the ThinkPad and your Mac key. No WARP, VPS login, router port
-forwarding, or public development ports are required.
+Choose the route on the Mac. Both use the same SSH key, pinned ThinkPad
+host key and `oung` account. There is no automatic fallback.
+
+| Connection | Shell only | Shell with development ports |
+| --- | --- | --- |
+| Same trusted Wi-Fi, direct SSH | `ssh suvannabhumi-lan` | `ssh home-dev-lan` (Zsh: `ssh-home-dev-lan`) |
+| Remote / phone hotspot, Cloudflare Access | `ssh suvannabhumi` | `ssh home-dev` |
+
+On Wi-Fi, macOS resolves `suvannabhumi.local` via mDNS. The ThinkPad advertises
+its address on `wlp194s0` only. The LAN commands skip Cloudflare and need no
+fixed IP. For remote access, keep Throne and V2Box on; the Mac uses Cloudflare
+Access and the ThinkPad's outbound tunnel. Neither route needs router port
+forwarding or public development ports.
 
 ### One-time setup at home
 
@@ -157,7 +165,7 @@ if the file is missing or empty and loads it as a runtime credential.
 ```sh
 sudo nixos-rebuild switch --flake .#suvannabhumi
 home-manager switch --flake .#oung
-systemctl status cloudflared-suvannabhumi
+systemctl status avahi-daemon cloudflared-suvannabhumi
 ip -br -4 addr show wlp194s0
 ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub
 ```
@@ -186,11 +194,13 @@ ssh -o HostKeyAlias=suvannabhumi oung@192.168.1.42 \
   < ~/.ssh/id_ed25519_suvannabhumi.pub
 ```
 
-[Apply the Mac profile](#apply) from the updated checkout. Home Manager
-supplies the `cloudflared access ssh` proxy. From the hotspot, run
-`ssh suvannabhumi hostname`, complete Cloudflare sign-in in the browser and
-expect `suvannabhumi`. This shortcut opens a shell without browser forwards
-when called without a command.
+[Apply the Mac profile](#apply) and open a new Zsh session. On the same Wi-Fi,
+run `ssh suvannabhumi-lan hostname` and expect `suvannabhumi`. If multicast
+is blocked, try `ssh -o HostName=192.168.1.42 home-dev-lan` with the actual
+Wi-Fi IP. Both devices must be allowed to reach each other.
+
+From the hotspot, run `ssh suvannabhumi hostname`, complete Cloudflare sign-in
+in the browser and expect `suvannabhumi`.
 
 ### Daily use
 
@@ -199,11 +209,9 @@ manually** (`Super+Shift+Delete`) before leaving. On AC power closing the lid
 no longer suspends it; battery behavior is unchanged. Test with the lid closed
 before traveling.
 
-```sh
-ssh home-dev
-```
-
-This opens a normal shell with port forwarding. SSH never starts or attaches
+Use `ssh-home-dev-lan` on the same Wi-Fi or `ssh home-dev` remotely.
+Close the previous development session before switching routes: both bind
+the same local ports. SSH opens a normal shell and never starts or attaches
 tmux. On the ThinkPad, `cd` into the project and enter its Nix shell before
 starting or resuming that project's tmux session.
 
