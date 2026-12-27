@@ -7,27 +7,44 @@
       ...
     }:
     let
-      home = config.home.homeDirectory;
+      cargoHome = "${config.home.homeDirectory}/.cargo";
+      rustupHome = "${config.home.homeDirectory}/.rustup";
+      target = pkgs.stdenv.hostPlatform.rust.rustcTarget;
     in
     {
-      home.packages = with pkgs; [
-        gdb
-        rustup
-      ];
+      home.packages = [ pkgs.gdb ];
 
       home.sessionVariables = {
-        CARGO_HOME = "${home}/.cargo";
-        RUSTUP_HOME = "${home}/.rustup";
+        CARGO_HOME = cargoHome;
+        RUSTUP_HOME = rustupHome;
       };
-      home.sessionPath = [ "${home}/.cargo/bin" ];
+      home.sessionPath = [ "${cargoHome}/bin" ];
 
       home.activation.installRustToolchain = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-        export CARGO_HOME=${lib.escapeShellArg "${home}/.cargo"}
-        export RUSTUP_HOME=${lib.escapeShellArg "${home}/.rustup"}
+        export CARGO_HOME=${lib.escapeShellArg cargoHome}
+        export RUSTUP_HOME=${lib.escapeShellArg rustupHome}
+        rustup="$CARGO_HOME/bin/rustup"
 
-        run ${pkgs.rustup}/bin/rustup install stable --profile default
-        run ${pkgs.rustup}/bin/rustup component add --toolchain stable rust-analyzer rust-src rustfmt clippy
-        run ${pkgs.rustup}/bin/rustup default stable
+        if [[ ! -x "$rustup" ]]; then
+          installRustup() (
+            tmpDir=$(mktemp -d)
+            trap 'rm -rf "$tmpDir"' EXIT
+            cd "$tmpDir"
+            url=https://static.rust-lang.org/rustup/dist/${target}/rustup-init
+            ${pkgs.curl}/bin/curl -q --proto '=https' --tlsv1.2 -fsSL --fail-early \
+              -O "$url" -O "$url.sha256"
+            sha256sum --check rustup-init.sha256
+            chmod +x rustup-init
+            # Home Manager's activation PATH omits the linker that rustup-init probes.
+            CC=${pkgs.stdenv.cc}/bin/cc ./rustup-init -y --no-modify-path --default-toolchain none
+          )
+          run --quiet installRustup
+        else
+          run "$rustup" self update
+        fi
+
+        run "$rustup" toolchain install stable --profile default --default --no-self-update \
+          --component rust-analyzer,rust-src,rustfmt,clippy
       '';
     };
 }

@@ -20,8 +20,9 @@ Provide independently selectable Home Manager bundles for platform-specific tool
 - `bun-module.nix` owns Bun, `BUN_INSTALL` and the writable `~/.bun/bin` path. `javascript-module.nix` imports it for `oung`; `khinlapyaewon` composes it directly.
 - Pin the official x86-64 Linux baseline and Apple Silicon release archives together while nixpkgs has Bun older than 1.5.0. Remove the override and README pin once nixpkgs catches up.
 - `javascript-module.nix` installs the flake's `vscode-js-debug` package and links its server to `~/.local/share/debuggers/dapDebugServer.js` for Neovim.
-- Rust activation must remain safe during Home Manager dry runs and idempotent on repeated activation.
-- Rust activation stays limited to ordinary Rustup install, component, and default commands through Home Manager's dry-run-aware `run` helper; existing toolchain repairs remain manual.
+- `rust-module.nix` favors upstream freshness over pinning. Bootstrap `~/.cargo/bin/rustup` from the official host release after checking its published SHA-256. Home Manager owns `PATH`; do not edit shell startup files or install `pkgs.rustup`.
+- On each switch, keep rustup and the default stable toolchain current with `rust-analyzer`, `rust-src`, `rustfmt`, and `clippy`. Preserve other toolchains and targets; repairs remain manual.
+- Keep Rust activation idempotent. Use Home Manager's `run` helper so dry runs neither download nor write anything.
 - Debug adapter source paths must come from packages installed by the same module.
 
 ## Work Guidance

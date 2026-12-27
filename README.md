@@ -13,6 +13,12 @@ sudo nixos-rebuild switch --flake .#hongsawatoi
 home-manager switch --flake .#oung
 ```
 
+For `oung`, each Home Manager switch needs network access to install or update
+[upstream rustup](https://rustup.rs/) and Rust stable, including `rust-analyzer`,
+`rust-src`, `rustfmt`, and Clippy. To pick up a Rust release, run just the
+Home Manager command above. No flake update or NixOS rebuild is needed.
+Rust lives in `~/.cargo` and `~/.rustup` and does not roll back with Home Manager.
+
 Both Linux users (`oung` and `chan`) need a checkout at `~/nix` (lowercase).
 When renaming an existing checkout, leave a symlink at the old path so active
 links keep working until you switch Home Manager from `~/nix`.
