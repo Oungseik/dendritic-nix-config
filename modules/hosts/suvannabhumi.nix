@@ -6,7 +6,7 @@
       self.nixosModules.sharedHost
       self.nixosModules.kernelModuleCertificates
       self.nixosModules.desktop
-      self.nixosModules.sddm
+      self.nixosModules.sddmWayland
       self.nixosModules.niri
       self.nixosModules.gaming
       self.nixosModules.networking
