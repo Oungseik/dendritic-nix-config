@@ -82,6 +82,24 @@ radius = 8
 reserve_space = false
 smart_auto_hide = true
 
+[idle]
+behavior_order = ["lock", "screen-off", "lock-and-suspend"]
+
+[idle.behavior.lock]
+action = "lock"
+enabled = true
+timeout = 600.0
+
+[idle.behavior.lock-and-suspend]
+action = "lock_and_suspend"
+enabled = false
+timeout = 900.0
+
+[idle.behavior.screen-off]
+action = "screen_off"
+enabled = true
+timeout = 660.0
+
 [lockscreen]
 edge_smoothness = 0.19999999552965164
 transition = ["disc"]
@@ -222,16 +240,16 @@ directory_dark = "~/Pictures/Wallpapers"
 directory_light = "~/Pictures/Wallpapers"
 
 [wallpaper.default]
-path = "~/Pictures/Wallpapers/wallhaven-2y2wg6_1920x1080.png"
+path = "/home/oung/Pictures/Wallpapers/wallhaven_je5wxm.jpg"
 
 [wallpaper.last]
-path = "~/Pictures/Wallpapers/wallhaven-2y2wg6_1920x1080.png"
+path = "/home/oung/Pictures/Wallpapers/wallhaven_je5wxm.jpg"
 
 [wallpaper.monitors.HDMI-A-1]
-path = "~/Pictures/Wallpapers/wallhaven-2y2wg6_1920x1080.png"
+path = "/home/oung/Pictures/Wallpapers/wallhaven_je5wxm.jpg"
 
 [wallpaper.monitors.eDP-1]
-path = "~/Pictures/Wallpapers/wallhaven-2y2wg6_1920x1080.png"
+path = "/home/oung/Pictures/Wallpapers/wallhaven_je5wxm.jpg"
 
 [weather]
 enabled = false
@@ -268,4 +286,3 @@ workspace_label_placement = "inside"
 label_source = "name"
 max_label_chars = 2
 style = "minimal"
-
