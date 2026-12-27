@@ -8,6 +8,7 @@
     };
     modules = [
       self.homeModules.oung
+      self.homeModules.udiskieOnDemand
       self.homeModules.browsers
       self.homeModules.cliUtils
       self.homeModules.communication

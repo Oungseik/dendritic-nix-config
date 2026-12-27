@@ -18,4 +18,10 @@
       };
     };
   };
+
+  flake.homeModules.udiskieOnDemand = { config, lib, ... }: {
+    # Use the desktop settings when running udiskie from a terminal.
+    home.packages = [ config.services.udiskie.package ];
+    systemd.user.services.udiskie.Install.WantedBy = lib.mkForce [ ];
+  };
 }
