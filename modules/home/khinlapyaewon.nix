@@ -4,6 +4,7 @@
     pkgs = inputs.nixpkgs.legacyPackages.aarch64-darwin;
     modules = [
       self.homeModules.khinlapyaewon
+      self.homeModules.bun
       self.homeModules.cliUtils
       self.homeModules.passwordManagers
       self.homeModules.terminals

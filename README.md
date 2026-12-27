@@ -22,7 +22,7 @@ nix run .#homeConfigurations.khinlapyaewon.config.programs.home-manager.package 
 
 The new profile assumes the macOS account is `khinlapyaewon` with home directory
 `/Users/khinlapyaewon`; adjust both in `modules/home/khinlapyaewon.nix` if needed.
-The profile includes Ghostty, Tmux, Neovim, Starship, and the shared CLI tools
+The profile includes Ghostty, Tmux, Neovim, Bun, Starship, the shared CLI tools,
 and Zsh configuration. Ghostty appears in `~/Applications/Home Manager Apps`.
 If the account already uses Home Manager, keep its original `home.stateVersion`.
 
@@ -92,6 +92,7 @@ the linked Nix files and lock file are the source of truth.
 | OpenCode Desktop | [`2.6.7`](https://github.com/anomalyco/opencode/releases/tag/v2.6.7) Linux x86-64 AppImage | [`opencode-desktop.nix`](modules/packages/opencode-desktop.nix) |
 | Airmux | Linux: [`linux-0.2.3`](https://github.com/Oungseik/airmux/releases/tag/linux-0.2.3) binaries; macOS: `0.2.3-unstable-2026-09-12`, commit `77832c6` | [`airmux.nix`](modules/packages/airmux.nix) |
 | Television | [`0.15.9`](https://github.com/alexpasmantier/television/releases/tag/0.15.9) x86-64 Linux musl binary | [`television.nix`](modules/packages/television.nix); update the archive and asset hashes together |
+| Bun | [`1.5.0`](https://github.com/oven-sh/bun/releases/tag/bun-v1.5.0) x86-64 Linux baseline and Apple Silicon binaries | [`bun-module.nix`](modules/homeModules/developmentEnvironments/bun-module.nix); uses Nixpkgs when it provides 1.5.0 or newer |
 | vscode-js-debug | `1.151.0` | [`vscode-js-debug.nix`](modules/packages/vscode-js-debug.nix) uses the [standalone DAP release](https://github.com/microsoft/vscode-js-debug/releases) |
 | Outline Manager | `1.23.0` | [`outline-manager.nix`](modules/packages/outline-manager.nix); mutable download URL |
 | Gruvbox Plus icons | `6.7.0` | [`gruvybox-plus.nix`](modules/packages/gruvybox-plus.nix) |

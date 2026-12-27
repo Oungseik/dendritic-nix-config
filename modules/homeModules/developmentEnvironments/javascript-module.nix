@@ -6,14 +6,14 @@
       js-debug = self.packages.${pkgs.stdenv.hostPlatform.system}.vscode-js-debug;
     in
     {
+      imports = [ self.homeModules.bun ];
+
       home.sessionVariables = {
-        BUN_INSTALL = "${home}/.bun";
         NPM_CONFIG_PREFIX = "${home}/.npm-global";
         PNPM_HOME = "${home}/.local/share/pnpm";
         YARN_GLOBAL_FOLDER = "${home}/.local/share/yarn/global";
       };
       home.sessionPath = [
-        "${home}/.bun/bin"
         "${home}/.npm-global/bin"
         "${home}/.local/share/pnpm"
         "${home}/.yarn/bin"
@@ -24,7 +24,6 @@
 
       home.packages = with pkgs; [
         nodejs_26
-        bun
         pnpm
         vscode-langservers-extracted
         js-debug
