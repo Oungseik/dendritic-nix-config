@@ -19,6 +19,7 @@
       self.homeModules.gaming
       self.homeModules.guiDevTools
       self.homeModules.git
+      self.homeModules.helix
       # self.homeModules.hyprland
       # self.homeModules.music
       self.homeModules.neovim

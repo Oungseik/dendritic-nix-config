@@ -13,6 +13,8 @@ Define reusable user-level applications, desktop behavior, themes, shells, and t
 - `file-share-module.nix` provides rsync, lazyrsync, and the OpenSSH client for local and SSH transfers. It installs SSHFS and the nixpkgs Yazi SSHFS plugin for the `oung` profile. Press `M` then `s` in Yazi to mount or unmount a remote directory. The NixOS configuration owns the SSH service and firewall.
 - Under the SSHFS plugin's `~/mnt` directory, Yazi identifies common image formats by filename extension and loads previews when highlighted.
 - `git-module.nix` owns Git, GitHub CLI.
+- `helix-module.nix` configures `hx` with bundled Kanagawa and Tree-sitter, inline diagnostics, and no format on save. Use a block cursor in normal mode and a vertical bar in insert mode. `Space q` in normal mode runs `:quit` without discarding unsaved edits. Keep `EDITOR=nvim`. Reuse servers from `neovimTools` and the enabled development environments; scope additional servers to Helix through `programs.helix.extraPackages`.
+- Helix uses `tsrs --lsp -stdio` from the user’s npm global `PATH` alongside Oxlint for JS/TS, JSX, and TSX. Keep external code and Svelte workspace trust off. Disable the built-in Lua and Python server lists in Helix only.
 - `neovim-tools-module.nix` provides Neovim, `EDITOR=nvim`, ripgrep, Tree-sitter, language servers, formatters, and linters for `chan` and `oung`. It leaves Neovim configuration and plugin selection to the user.
 - `neovim-module.nix` imports `neovimTools` for `oung` and clones `https://github.com/oungseik/neovim-config` into `${xdg.configHome}/nvim` during activation only when the path is absent. The checkout stays writable and updates are manual; existing paths are never overwritten or pulled, and paths without Git metadata produce a warning. Initial cloning requires network access; failure stops activation.
 - `neovimTools` patches Markdown Oxide to resolve inline Markdown links from the containing document. Check nested links before retiring the patch on a package update.
@@ -102,6 +104,7 @@ Define reusable user-level applications, desktop behavior, themes, shells, and t
 ## Verification
 
 - Run `just check oung` and `just check chan`.
+- Check `hx --health nix` and `hx --health typescript`. Verify TypeScript hover and Oxlint warnings. Run `tsrs --noEmit` in the project for type checking; Helix 25.07.1 cannot pull file diagnostics from `tsrs`.
 - Build both Linux activation packages after Noctalia integration changes; verify native IPC bindings and absence of the retired shell, locker, and idle services.
 
 ## Child DOX Index
