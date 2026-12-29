@@ -1,5 +1,5 @@
 { self, ... }: {
-  flake.homeModules.tmux = { pkgs, ... }: {
+  flake.homeModules.tmux = { config, lib, pkgs, ... }: {
     home.packages = [ self.packages.${pkgs.stdenv.hostPlatform.system}.airmux ];
 
     programs.tmux = {
@@ -75,6 +75,10 @@
         bind -T copy-mode-vi v send -X begin-selection
         bind -T copy-mode-vi y send-keys -X copy-pipe
         bind -T copy-mode-vi MouseDragEnd1Pane send-keys -X copy-selection -x
+      '' + lib.optionalString config.programs.kitty.enable ''
+
+        # Kitty advances two cells even before the second half of a flag arrives.
+        set -s codepoint-widths[0] U+1F1E6-U+1F1FF=2
       '';
     };
   };
