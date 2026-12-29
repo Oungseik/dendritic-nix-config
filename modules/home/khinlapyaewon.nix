@@ -7,6 +7,8 @@
       self.homeModules.bun
       self.homeModules.cliUtils
       self.homeModules.passwordManagers
+      self.homeModules.ssh
+      self.homeModules.sshPorts
       self.homeModules.terminals
       self.homeModules.tmux
       self.homeModules.zsh
@@ -25,40 +27,23 @@
       enable = true;
       package = pkgs.ghostty-bin;
     };
-    programs.zsh.shellAliases.ssh-home-dev-lan = "ssh home-dev-lan";
-    programs.ssh = {
-      enable = true;
-      enableDefaultConfig = false;
-      includes = [ "config.local" ];
-      settings = {
-        "home-dev suvannabhumi" = {
-          HostName = "ssh.mondevhub.com";
-          ProxyCommand = "${pkgs.cloudflared}/bin/cloudflared access ssh --hostname %h";
-        };
-        "home-dev-lan suvannabhumi-lan" = {
-          HostName = "suvannabhumi.local";
-          ProxyCommand = "none";
-        };
-        "home-dev suvannabhumi home-dev-lan suvannabhumi-lan" = {
-          HostKeyAlias = "suvannabhumi";
-          StrictHostKeyChecking = true;
-          User = "oung";
-          IdentityFile = "~/.ssh/id_ed25519_suvannabhumi";
-          IdentitiesOnly = true;
-          ServerAliveInterval = 15;
-        };
-        "home-dev home-dev-lan" = {
-          ExitOnForwardFailure = true;
-          LocalForward = map (port: "localhost:${port} localhost:${port}") [
-            "3000"
-            "4173"
-            "5173"
-            "6006"
-            "8080"
-          ];
-        };
-      };
+    sshDevHosts.suvannabhumi = {
+      devAlias = "home-dev";
+      cloudflareHost = "ssh.mondevhub.com";
+      lanHost = "suvannabhumi.local";
+      user = "oung";
+      identityFile = "~/.ssh/id_ed25519_suvannabhumi";
+      ports = [
+        3000
+        4173
+        5173
+        6006
+        8080
+      ];
     };
+    home.sessionVariables.SSH_PORTS_DEFAULT_HOST = "suvannabhumi";
+    sshPortShortcuts.ssh-ports-lan = "suvannabhumi-lan";
+    programs.zsh.shellAliases.ssh-home-dev-lan = "ssh home-dev-lan";
     programs.home-manager.enable = true;
   };
 }

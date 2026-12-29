@@ -176,6 +176,14 @@ fixed IP. For remote access, keep Throne and V2Box on; the Mac uses Cloudflare
 Access and the ThinkPad's outbound tunnel. Neither route needs router port
 forwarding or public development ports.
 
+The [Mac profile](modules/home/khinlapyaewon.nix) defines the ThinkPad as
+`sshDevHosts.suvannabhumi`. To configure another host with the same two
+routes, add a record with a distinct host name and development alias. The
+[SSH module](modules/homeModules/ssh-module.nix) generates both aliases and
+their `-lan` variants. Home Manager rejects duplicate aliases, including
+`-lan` names and case-only differences. You don't need a record just to use
+`ssh-ports`.
+
 ### One-time setup at home
 
 **Cloudflare.** The remotely managed tunnel `suvannabhumi` serves only
@@ -260,11 +268,42 @@ The Mac's browser uses the same URLs, including Vite's live reload:
 | Storybook | http://localhost:6006 |
 | API | http://localhost:3000 or http://localhost:8080 |
 
-For another port, connect with e.g. `ssh -L localhost:8000:localhost:8000 home-dev`.
-Keep the SSH session open while browsing. If a Mac port is busy, free it
-or use the plain shortcut with only the forwards you need. After a hotspot
-drop, rerun `ssh home-dev` to restore the tunnels. Processes running in tmux
-survive the disconnect; resume them through the project's Nix shell as usual.
+### Extra ports on demand
+
+`ssh-ports` and `ssh-ports-lan` are standalone commands, so you can run them
+from any shell or script. Run `ssh-ports --help` for usage. Give `ssh-ports`
+an SSH alias, hostname or `user@host` followed by one or more ports. It uses
+that destination's SSH settings without opening a remote shell. Choose an
+alias without configured forwards if you only want the requested ports.
+On macOS both commands use Apple's `/usr/bin/ssh` so they support Keychain
+settings in `~/.ssh/config.local`.
+
+```sh
+ssh-ports devbox 4000 8000            # SSH alias
+ssh-ports user@server.example 5001:5000  # Local 5001 → remote 5000
+```
+
+The Mac session sets `SSH_PORTS_DEFAULT_HOST=suvannabhumi` so you can omit
+the destination. In a script without that environment variable, use the
+explicit alias. Neither shortcut rebinds the five default development ports.
+
+```sh
+ssh-ports-lan 4000 5000 8000  # Same Wi-Fi: ssh-ports suvannabhumi-lan ...
+ssh-ports 4000 5000 8000      # Cloudflare: ssh-ports suvannabhumi ...
+```
+
+Use `PORT` for the same port on both machines or `LOCAL:REMOTE` to remap it
+(1–65535). These commands bind only `127.0.0.1` on the Mac and connect to
+`localhost` on the remote host. Use `127.0.0.1` in the browser to avoid
+reaching a different service on IPv6 `::1`. If any requested IPv4 port is
+busy, the command exits. For example, if AirPlay uses port 5000, run
+`ssh-ports-lan 4000 5001:5000` and open `http://127.0.0.1:5001` for the
+ThinkPad's port 5000.
+
+Keep the command running while browsing. Press **Ctrl+C** to release its ports
+without closing your other SSH sessions. After a network drop, rerun the SSH
+commands you need. Processes running in tmux survive the disconnect; resume
+them through the project's Nix shell as usual.
 
 ## SSH from Termux
 
