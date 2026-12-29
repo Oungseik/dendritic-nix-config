@@ -139,21 +139,25 @@ To update pins:
 ## Remote development from the MacBook Neo
 
 On the ThinkPad, run `tv access` as `oung`. The preview shows current status
-without authentication. Select one mode with Enter; changes use normal `sudo`.
+without authentication. Select one action with Enter; changes use normal `sudo`.
 
-| ThinkPad action | SSH listener | Avahi (`.local`) | Cloudflare tunnel |
-| --- | --- | --- | --- |
-| Start Local Access | On | On | Off |
-| Start Remote Access | On | Off | On |
-| Start Both | On | On | On |
-| Stop All (also the boot default) | Off | Off | Off |
+| ThinkPad action | Effect |
+| --- | --- |
+| Open All | Start both Avahi and Cloudflare. |
+| Stop All | Stop both routes, the Avahi socket and SSH. |
+| Toggle Avahi | Turn Wi-Fi discovery (`suvannabhumi.local`) on or off without changing Cloudflare. |
+| Toggle Cloudflare | Turn the remote SSH tunnel on or off without changing Avahi. |
+
+Both routes need SSH. When SSH is off, the preview warns you and starting a
+route asks whether to start SSH too. Answer **y** to proceed or press Enter
+to cancel. SSH stops automatically when the last route stops.
 
 A new tunnel has 30 seconds to connect to Cloudflare. If startup fails,
-`tv access` stops the routes it just started and keeps the previous ones.
-The picker asks before stopping an active tunnel, even in a resumed tmux
-pane. Confirming disconnects Cloudflare SSH sessions. Stopping the listener
-does not terminate existing direct SSH sessions. Remote mode disables mDNS,
-not SSH by Wi-Fi IP.
+`tv access` stops only the services it just started. The picker asks before
+stopping an active tunnel, even in a resumed tmux pane. Confirming disconnects
+Cloudflare SSH sessions. Stopping the listener does not terminate existing
+direct SSH sessions. Turning off Avahi disables mDNS, not SSH by Wi-Fi IP
+while the listener is running.
 
 The services survive desktop logout. **Rebooting leaves remote access off**
 until someone starts it locally.
@@ -192,7 +196,7 @@ Apply the change **locally** because switching can interrupt remote access.
 ```sh
 sudo nixos-rebuild switch --flake .#suvannabhumi
 home-manager switch --flake .#oung
-tv access  # Select Start Both to test both routes
+tv access  # Select Open All to test both routes
 systemctl status sshd avahi-daemon cloudflared-suvannabhumi
 ip -br -4 addr show wlp194s0
 ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub
@@ -232,12 +236,13 @@ in the browser and expect `suvannabhumi`.
 
 ### Daily use
 
-Before leaving, select **Start Remote Access** or **Start Both** in `tv access`
-and test the connection from the Mac. Leave the ThinkPad plugged in with a
-live Internet connection. **Lock it manually** (`Super+Shift+Delete`) before
-leaving. On AC power closing the lid
-no longer suspends it; battery behavior is unchanged. Test with the lid closed
-before traveling. Select **Stop All** when finished.
+Before leaving, check Cloudflare in `tv access`. If it is off, select
+**Toggle Cloudflare** or choose **Open All** for both routes. Test the
+connection from the Mac. Leave the ThinkPad plugged in with a live Internet
+connection. **Lock it manually** (`Super+Shift+Delete`) before leaving.
+Closing the lid on AC power does not suspend the ThinkPad; battery behavior
+is unchanged. Test with the lid closed before traveling. Select **Stop All**
+when finished.
 
 Use `ssh-home-dev-lan` on the same Wi-Fi or `ssh home-dev` remotely.
 Close the previous development session before switching routes: both bind
