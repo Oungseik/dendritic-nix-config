@@ -1,0 +1,2 @@
+# Never track the shared path used by older Home Manager generations.
+/state

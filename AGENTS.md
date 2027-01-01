@@ -81,7 +81,7 @@ Default section order:
 - Home Manager-only changes must remain switchable without rebuilding or switching NixOS.
 - `flake.nix` stays a thin `flake-parts`/`import-tree` entry point; implementation belongs under `modules/`.
 - Use one shared `nixos-unstable` pin for all Nixpkgs consumers. Manage inputs under `.tack/` with `just tack`. Keep `flake.lock` as the Nix-generated root-only lock for the flake entry point.
-- Home Manager installs only Noctalia v5 from the shared `nixpkgs` pin. Share the existing v5 UI settings between `oung` and `chan`; do not restore v4, Hyprlock, Hypridle, or automatic idle locking.
+- Home Manager installs only Noctalia v5 from the shared `nixpkgs` pin. Share the integration, but keep writable settings and plugins separate by Home Manager username (`oung` and `chan`). Do not restore v4, Hyprlock, Hypridle, or automatic idle locking.
 - [`topology.md`](topology.md) explains the MacBook-to-ThinkPad SSH tunnel and port forwarding. Keep current setup and operating instructions in the [README](README.md#remote-development-from-the-macbook-neo).
 - `assets/` contains root-owned static inputs, including wallpapers and locally packaged font files. Preserve referenced paths and avoid rewriting binary assets unnecessarily.
 - Do not commit new credentials or secrets.
@@ -106,6 +106,6 @@ Default section order:
 
 - [`.tack/AGENTS.md`](.tack/AGENTS.md) — input sources, shared Nixpkgs policy, generated pins, and the Tack resolver.
 - [`modules/AGENTS.md`](modules/AGENTS.md) — dendritic flake outputs, host and user composition, system modules, Home Manager modules, and packages.
-- [`config/AGENTS.md`](config/AGENTS.md) — frequently changed, out-of-store application configuration, including Hyprland Lua and the UI-generated Noctalia mirror.
+- [`config/AGENTS.md`](config/AGENTS.md) — frequently changed, out-of-store application configuration, including Hyprland Lua and per-user Noctalia settings.
 
 All paths not delegated above remain owned by this file.

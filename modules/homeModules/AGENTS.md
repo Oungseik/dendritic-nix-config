@@ -74,7 +74,7 @@ Define reusable user-level applications, desktop behavior, themes, shells, and t
 - Home Manager generates and build-validates Niri's `config.kdl`; do not also link or hand-maintain that path.
 - Niri focuses a window on hover only when doing so keeps the view stationary.
 - Niri anchors the laptop panel (`eDP-1`) at (0, 0) so the adapter (`DP-1`) and built-in HDMI port (`HDMI-A-1`) both extend the desktop to the right.
-- Niri screenshots save to `~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png`; keep this aligned with Noctalia's UI-managed output policy in `../../config/AGENTS.md`.
+- Niri screenshots save to `~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png`; keep this aligned with Noctalia's UI-managed output policy in `../../config/noctalia/AGENTS.md`.
 - `shellScripts` supplies launcher dependencies through each `writeShellApplication`; do not add those dependencies to `desktop-module.nix` solely for a launcher.
 - Niri's `Mod+N` runs `neovide` directly on the focused workspace without setting a working directory.
 - `launch-rmpc` opens or focuses one rmpc Kitty window; Niri's `Mod+Shift+M` binds it and floats it at 60% width and 80% height.
@@ -87,9 +87,9 @@ Define reusable user-level applications, desktop behavior, themes, shells, and t
 - Hide Google Meet's screen-sharing status popup in both Niri and Hyprland while retaining a 3px compositor indicator.
 - Hyprland starts XDG autostart applications through its Home Manager systemd integration so login services such as GNOME Keyring complete startup.
 - Modules that expose mutable configuration still manage their packages, out-of-store links, and stable integration settings; their mutable content is owned by `config/`.
-- `noctalia-module.nix` installs `pkgs.noctalia` v5 and links both profiles to `~/nix/config/noctalia` and its `state/settings.toml` mirror via their own home directories. Keep these links in the shared module, not in individual profiles. Adopt existing state files with Home Manager's `-b` backup option rather than forcing replacement.
-- Leave `~/Pictures/Wallpapers` user-managed. Noctalia reads wallpapers directly from the checkout as specified in [`config/AGENTS.md`](../../config/AGENTS.md).
-- Noctalia owns native locking and clipboard persistence; do not install Hyprlock, Hypridle, or `wl-clip-persist`. Automatic idle locking stays disabled by user preference; `Mod+Shift+Delete` locks manually with `noctalia msg session lock`. Keep Noctalia's existing lock-before-suspend behavior.
+- `noctalia-module.nix` installs `pkgs.noctalia` v5. Derive both out-of-store links from `${config.home.homeDirectory}/nix/config/noctalia/${config.home.username}`: link the directory as `xdg.configFile.noctalia` and its `state/settings.toml` as `xdg.stateFile."noctalia/settings.toml"`. Do not copy settings on activation or fall back to another user. Adopt existing state files with Home Manager's `-b` backup option rather than forcing replacement.
+- Leave `~/Pictures/Wallpapers` user-managed. Noctalia reads wallpapers directly from the checkout as specified in [`config/noctalia/AGENTS.md`](../../config/noctalia/AGENTS.md).
+- Noctalia owns native locking and clipboard persistence; do not install Hyprlock, Hypridle, or `wl-clip-persist`. Do not enable automatic idle locking. `Mod+Shift+Delete` locks manually with `noctalia msg session lock`. Keep Noctalia's existing lock-before-suspend behavior.
 - Noctalia owns Polkit authentication prompts: keep `shell.polkit_agent` enabled through its UI and `services.polkit-gnome.enable = false` in `noctalia-module.nix`. Keep the system's `security.polkit.enable` enabled.
 - Niri and Hyprland use native Noctalia startup, launcher, audio, brightness, screenshot, and lock commands. Niri also uses native monitor-power commands; its `Alt+Print` retains the window screenshot. Re-enter the graphical session after activating the migration so the old shell and idle services are no longer running.
 
@@ -110,7 +110,7 @@ Define reusable user-level applications, desktop behavior, themes, shells, and t
 - Build the `ssh-ports` applications and run them outside Zsh. Check an explicit destination with no default, then both Mac shortcuts. Use `ssh -G` to verify routing and `4000 5001:5000` mappings. Verify malformed first mappings fail before connecting, IPv6 destinations still work, a busy IPv4 port fails the entire command, and Ctrl+C frees only that invocation’s ports.
 - Run `just check oung` and `just check chan`.
 - Check `hx --health nix` and `hx --health typescript`. Verify TypeScript hover and Oxlint warnings. Run `tsrs --noEmit` in the project for type checking; Helix 25.07.1 cannot pull file diagnostics from `tsrs`.
-- Build both Linux activation packages after Noctalia integration changes; verify native IPC bindings and absence of the retired shell, locker, and idle services.
+- Build both Linux activation packages after Noctalia integration changes. Check each generation’s Noctalia config and state links target its own username, verify native IPC bindings and check for retired shell, locker, and idle services.
 
 ## Child DOX Index
 

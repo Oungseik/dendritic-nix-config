@@ -6,7 +6,7 @@
       ...
     }:
     let
-      configPath = "${config.home.homeDirectory}/nix/config/noctalia";
+      configPath = "${config.home.homeDirectory}/nix/config/noctalia/${config.home.username}";
     in
     {
       home.packages = [ pkgs.noctalia ];

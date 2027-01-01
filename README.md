@@ -23,11 +23,21 @@ Both Linux users (`oung` and `chan`) need a checkout at `~/nix` (lowercase).
 When renaming an existing checkout, leave a symlink at the old path so active
 links keep working until you switch Home Manager from `~/nix`.
 
-Home Manager links Noctalia's settings to `~/nix/config/noctalia/state/settings.toml`.
-Noctalia reads wallpapers directly from [`~/nix/assets/wallpapers/`](assets/wallpapers/).
-To share a wallpaper, commit the image and settings together. Use `~/` rather
-than an absolute home path so the settings work for both users. Once the
-settings link is in place, pull updates without rebuilding Home Manager.
+Noctalia uses a separate directory for each Home Manager username:
+[`oung`](config/noctalia/oung/) and [`chan`](config/noctalia/chan/).
+Home Manager links `~/.config/noctalia` to `~/nix/config/noctalia/<username>`
+and `~/.local/state/noctalia/settings.toml` to that directory's `state/settings.toml`.
+The settings UI writes directly to your own file. A rebuild never copies the
+other user's preferences. Commit your own changes to sync them between machines
+using the same username. The [wallpaper images](assets/wallpapers/) are shared;
+use `~/nix/assets/wallpapers/` and commit new images with your settings.
+
+**Moving from the shared file:** If you have local Noctalia changes, save a copy
+of `~/.local/state/noctalia/settings.toml` outside the checkout before updating.
+Restore those changes only in your own directory. From `~/nix`, run
+`home-manager switch --flake ".#$(id -un)"` once on each Linux machine, then
+re-enter the graphical session. No NixOS rebuild is needed. Later UI changes
+need no switch.
 
 On `khinlapyaewon`'s MacBook Neo, install Nix with flakes enabled and run the
 following from the repository. In a Git checkout, Nix includes only tracked files.
