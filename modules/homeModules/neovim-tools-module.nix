@@ -13,9 +13,6 @@
         sqruff
 
         lua-language-server
-        (markdown-oxide.overrideAttrs (old: {
-          patches = (old.patches or [ ]) ++ [ ./markdown-oxide-relative-links.patch ];
-        }))
         kdlfmt
         nixd
         nixfmt

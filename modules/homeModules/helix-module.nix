@@ -62,7 +62,7 @@
               "oxlint"
             ])
             (language "lua" [ ])
-            (language "markdown" [ "markdown-oxide" ])
+            (language "markdown" [ ])
             (language "nix" [ "nixd" ])
             (language "python" [ ])
             (language "toml" [ "tombi" ])
