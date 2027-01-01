@@ -50,6 +50,7 @@ Implement flake outputs as composable feature modules discovered recursively by 
 - The `khinlapyaewon` profile targets `aarch64-darwin` and `/Users/khinlapyaewon`. It composes the shared CLI tools, password managers, terminal, Tmux, and Zsh features, installs Neovim, and enables the macOS Ghostty binary. Compose `homeModules.bun` without the rest of the JavaScript toolchain.
 - `home/khinlapyaewon.nix` composes `homeModules.ssh` and `homeModules.sshPorts`. It owns `sshDevHosts.suvannabhumi`, the `home-dev` alias, the five default loopback ports, and the Mac shortcuts. Export `SSH_PORTS_DEFAULT_HOST=suvannabhumi` through `home.sessionVariables`, set `sshPortShortcuts.ssh-ports-lan` to `suvannabhumi-lan`, and keep `ssh-home-dev-lan` as the Zsh alias for `ssh home-dev-lan`. Keep the [setup and port list](../README.md#remote-development-from-the-macbook-neo) in sync. Never start or attach tmux from SSH; leave that to the project's Nix shell workflow.
 - `packages.airmux` uses `Oungseik/airmux` for `init` and `clean`. Pin the static musl release binaries for x86_64 and aarch64 Linux; build the corresponding commit from source on macOS. Update both binary hashes and the macOS version, revision, source hash, and `cargoHash` together.
+- `packages.diffbandit` prefers shared Nixpkgs when it meets the pinned version. Otherwise use the x86-64 Linux GitHub release, updating its version and SHA-256 together.
 - `packages.television` installs the upstream x86-64 Linux musl `tv` binary and manual. Use the same release tag for channel definitions and shell templates only; update both hashes together without compiling Rust.
 - `packages.opencode-desktop` wraps the official `anomalyco/opencode` x86-64 Linux AppImage with its bundled CLI and icons. Pin the release version and SHA-256 together. Keep the desktop entry targeting `opencode-desktop %u` to avoid invoking a separate `opencode` CLI.
 - `packages.outline-manager` wraps the x86-64 AppImage with its desktop launcher and icon. The upstream stable URL is mutable; update the package version and fixed hash together.
@@ -73,6 +74,7 @@ Implement flake outputs as composable feature modules discovered recursively by 
 - After a kernel change on `hongsawatoi`, verify `modinfo -n msi-ec` resolves under `updates/` and `udevadm info -q property /sys/class/power_supply/BAT1` includes `CHARGE_LIMIT=70,80`. Expect `/sys/module/msi_ec/taint` to report `O` (out-of-tree), not `E` (unverified).
 - Run `nix run .#airmux -- --help` and confirm `init` and `clean` are listed after an Airmux update.
 - Run `nix run .#opencode-desktop -- --version` on x86-64 Linux after updating OpenCode Desktop.
+- Run `nix run .#diffbandit -- --version` and check `git diffbandit --version` with the package on `PATH` after a DiffBandit update.
 - Run `nix run .#television -- --version` on x86-64 Linux after updating Television.
 - Run `nix build --no-link .#vscode-js-debug` to check the packaged `js-debug` launcher after a debugger update.
 - Run `just check oung` and `just check chan` for Linux Home Manager changes.

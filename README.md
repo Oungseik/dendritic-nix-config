@@ -144,6 +144,7 @@ individual pins; the linked Nix files and lock file are the source of truth.
 | Codex Desktop | `26.1218.102019`, flake commit `4a88275` | `codex-desktop-linux` in [`.tack/pins.lock.json`](.tack/pins.lock.json), installed by [`gui-dev-tools.nix`](modules/homeModules/gui-dev-tools.nix) |
 | OpenCode Desktop | [`2.6.7`](https://github.com/anomalyco/opencode/releases/tag/v2.6.7) Linux x86-64 AppImage | [`opencode-desktop.nix`](modules/packages/opencode-desktop.nix) |
 | Airmux | Linux: [`linux-0.2.3`](https://github.com/Oungseik/airmux/releases/tag/linux-0.2.3) binaries; macOS: `0.2.3-unstable-2026-09-12`, commit `77832c6` | [`airmux.nix`](modules/packages/airmux.nix) |
+| DiffBandit | [v0.3.0](https://github.com/CoreyKaylor/diffbandit/releases/tag/v0.3.0) x86-64 Linux binary | [`diffbandit.nix`](modules/packages/diffbandit.nix); prefers Nixpkgs at 0.3.0 or newer |
 | Television | [`0.15.9`](https://github.com/alexpasmantier/television/releases/tag/0.15.9) x86-64 Linux musl binary | [`television.nix`](modules/packages/television.nix); update the archive and asset hashes together |
 | Bun | [`1.5.0`](https://github.com/oven-sh/bun/releases/tag/bun-v1.5.0) x86-64 Linux baseline and Apple Silicon binaries | [`bun-module.nix`](modules/homeModules/developmentEnvironments/bun-module.nix); uses Nixpkgs when it provides 1.5.0 or newer |
 | vscode-js-debug | `1.151.0` | [`vscode-js-debug.nix`](modules/packages/vscode-js-debug.nix) uses the [standalone DAP release](https://github.com/microsoft/vscode-js-debug/releases) |
