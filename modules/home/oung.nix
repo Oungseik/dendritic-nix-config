@@ -55,6 +55,10 @@
       home.sessionPath = [ "$HOME/.local/bin" ];
 
       home.stateVersion = "27.05";
+      programs.git.settings.user = {
+        name = "Min Aung Thu Win";
+        email = "mhemaungthuwin@gmail.com";
+      };
       programs.kitty.enable = true;
       programs.home-manager.enable = true;
     };

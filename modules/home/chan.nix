@@ -10,6 +10,7 @@
       self.homeModules.browsers
       self.homeModules.cliUtils
       self.homeModules.desktop
+      self.homeModules.git
       self.homeModules.hyprland
       self.homeModules.neovimTools
       self.homeModules.noctalia
@@ -29,6 +30,10 @@
         stateVersion = "27.05";
       };
 
+      programs.git.settings.user = {
+        name = "Mi Chan Ei Mon";
+        email = "michaneimon@gmail.com";
+      };
       programs.home-manager.enable = true;
       programs.kitty.enable = true;
       programs.zed-editor.enable = true;
