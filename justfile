@@ -4,6 +4,10 @@ check-nixos:
 check user:
     nix build --dry-run .#homeConfigurations.{{user}}.activationPackage
 
+[positional-arguments]
+tack *args:
+    @nix run .#tack -- "$@"
+
 run package:
     nix run .#{{package}}
 

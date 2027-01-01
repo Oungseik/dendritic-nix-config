@@ -1,16 +1,16 @@
 {
   description = "My personal NixOS and Home Manager configurations";
-  inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
-    home-manager = {
-      url = "github:nix-community/home-manager";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    codex-desktop-linux.url = "github:ilysenko/codex-desktop-linux";
 
-    flake-parts.url = "github:hercules-ci/flake-parts";
-    import-tree.url = "github:vic/import-tree";
-  };
-
-  outputs = inputs: inputs.flake-parts.lib.mkFlake { inherit inputs; } (inputs.import-tree ./modules);
+  outputs =
+    { self }:
+    let
+      pins = import ./.tack;
+      # flake-parts reads self.inputs to provide pkgs to perSystem modules.
+      inputs = pins // {
+        self = self // {
+          inputs = pins;
+        };
+      };
+    in
+    inputs.flake-parts.lib.mkFlake { inherit inputs; } (inputs.import-tree ./modules);
 }

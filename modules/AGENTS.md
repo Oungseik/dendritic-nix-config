@@ -6,7 +6,7 @@ Implement flake outputs as composable feature modules discovered recursively by 
 
 ## Ownership
 
-- `flake-parts.nix` defines package outputs for `x86_64-linux`, `aarch64-linux`, and `aarch64-darwin` and the mergeable `flake.homeModules` and `flake.homeConfigurations` options.
+- `flake-parts.nix` defines package outputs for `x86_64-linux`, `aarch64-linux`, and `aarch64-darwin` and the mergeable `flake.homeModules` and `flake.homeConfigurations` options. It exposes `packages.tack` from shared Nixpkgs for `just tack` without installing it in any profile.
 - `home/` composes Home Manager profiles and owns per-user base settings.
 - `hosts/` composes NixOS systems: `shared.nix` owns reusable host settings, while each host owns its hostname, user accounts, hardware, filesystems, interface-specific firewall rules, and state version.
 - `nixosModules/` owns reusable system features. Its Niri feature provides `xwayland-satellite` for on-demand X11 compatibility. Its Waydroid feature enables containerized Android apps with nftables networking for current kernels.

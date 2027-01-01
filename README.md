@@ -16,7 +16,7 @@ home-manager switch --flake .#oung
 For `oung`, each Home Manager switch needs network access to install or update
 [upstream rustup](https://rustup.rs/) and Rust stable, including `rust-analyzer`,
 `rust-src`, `rustfmt`, and Clippy. To pick up a Rust release, run just the
-Home Manager command above. No flake update or NixOS rebuild is needed.
+Home Manager command above. No pin update or NixOS rebuild is needed.
 Rust lives in `~/.cargo` and `~/.rustup` and does not roll back with Home Manager.
 
 Both Linux users (`oung` and `chan`) need a checkout at `~/nix` (lowercase).
@@ -91,16 +91,47 @@ Lua edits need no rebuild. Run `Hyprland --verify-config` after activation to
 check the whole configuration, or `hyprctl reload` in a running session to
 reload it manually.
 
+## Managing inputs
+
+[Tack](https://github.com/manic-systems/tack) manages the inputs; `flake.nix`
+still provides the usual `.#` outputs and `--flake` commands. Sources and
+follow rules live in [`.tack/pins.toml`](.tack/pins.toml). Commit the generated
+[`.tack/pins.lock.json`](.tack/pins.lock.json) and resolver alongside it.
+The root `flake.lock` contains only the root node.
+
+```sh
+just tack tree                         # Show locked inputs and follows
+just tack look                         # Preview updates without writing
+just tack update nixpkgs home-manager  # Update only this pair
+just tack update codex-desktop-linux   # Update Codex independently
+```
+
+`just tack` runs the shared Nixpkgs version via `nix run .#tack --`. No global
+Tack installation is needed. Use `just tack tree` rather than `nix flake metadata`
+to inspect dependencies, and `just tack update` rather than `nix flake update`
+to update all pins. Review the lock diff and run the [checks](#check) before
+switching. A Codex-only update needs only the `oung` Home Manager switch.
+
+To undo the last local pin update, run `just tack undo`. If the flake no
+longer evaluates, run `nix run nixpkgs#tack -- undo` from the checkout instead.
+This restores pins, not an already activated system or home generation.
+
+Home Manager, Codex Desktop, and `flake-parts` share one `nixos-unstable`
+revision. Tack maps both `nixpkgs` and `nixpkgs-lib` to that pin via
+`[all_follow]`. The revision stays locked until you update it. Updating
+Nixpkgs can rebuild Codex against newer libraries without changing the app
+version, which comes from `codex-desktop-linux`.
+
 ## Pinned packages
 
 Most Nix-managed packages are pinned together by the Nixpkgs revision in
-[`flake.lock`](flake.lock). These packages and plugins have individual pins;
-the linked Nix files and lock file are the source of truth.
+[`.tack/pins.lock.json`](.tack/pins.lock.json). These packages and plugins have
+individual pins; the linked Nix files and lock file are the source of truth.
 
 | Package or plugin | Current pin | Where to update it |
 | --- | --- | --- |
 | Claude Desktop | `20.3155.1` | [`claude-desktop.nix`](modules/packages/claude-desktop.nix) |
-| Codex Desktop | `26.1218.102019`, flake commit `807bc88` | `codex-desktop-linux` in [`flake.lock`](flake.lock), installed by [`gui-dev-tools.nix`](modules/homeModules/gui-dev-tools.nix) |
+| Codex Desktop | `26.1218.102019`, flake commit `4a88275` | `codex-desktop-linux` in [`.tack/pins.lock.json`](.tack/pins.lock.json), installed by [`gui-dev-tools.nix`](modules/homeModules/gui-dev-tools.nix) |
 | OpenCode Desktop | [`2.6.7`](https://github.com/anomalyco/opencode/releases/tag/v2.6.7) Linux x86-64 AppImage | [`opencode-desktop.nix`](modules/packages/opencode-desktop.nix) |
 | Airmux | Linux: [`linux-0.2.3`](https://github.com/Oungseik/airmux/releases/tag/linux-0.2.3) binaries; macOS: `0.2.3-unstable-2026-09-12`, commit `77832c6` | [`airmux.nix`](modules/packages/airmux.nix) |
 | Television | [`0.15.9`](https://github.com/alexpasmantier/television/releases/tag/0.15.9) x86-64 Linux musl binary | [`television.nix`](modules/packages/television.nix); update the archive and asset hashes together |
@@ -115,7 +146,7 @@ the linked Nix files and lock file are the source of truth.
 
 [`gui-dev-tools.nix`](modules/homeModules/gui-dev-tools.nix) installs the pinned
 [`ilysenko/codex-desktop-linux`](https://github.com/ilysenko/codex-desktop-linux)
-default package directly with its upstream dependency pins. Launch it with
+default package directly. Launch it with
 `codex-desktop` or the **ChatGPT Community** desktop entry after switching
 Home Manager. It uses its bundled Codex backend
 independently of any separately installed terminal CLI. It shares the upstream
@@ -126,10 +157,8 @@ bundled CLI. Launch it with `opencode-desktop` or the **OpenCode** desktop entry
 
 To update pins:
 
-- Update shared Nixpkgs and Home Manager with `nix flake update nixpkgs home-manager`.
-- Keep Noctalia v5 on the shared Nixpkgs pin for both Linux profiles.
-- Update Codex Desktop with `nix flake update codex-desktop-linux`, then switch
-  Home Manager; no NixOS rebuild is needed for this package.
+- Use the [input commands above](#managing-inputs) for Nixpkgs, Home Manager,
+  and Codex Desktop. Keep Noctalia v5 on shared Nixpkgs for both Linux profiles.
 - For the other fetched packages and plugins, update the version or commit and
   the corresponding source hash in the linked file. For Airmux, pin both Linux
   binary hashes and the matching macOS source revision, version, source hash,
