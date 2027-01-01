@@ -82,6 +82,7 @@ Default section order:
 - `flake.nix` stays a thin `flake-parts`/`import-tree` entry point; implementation belongs under `modules/`.
 - Use one shared `nixos-unstable` pin for all Nixpkgs consumers. Manage inputs under `.tack/` with `just tack`. Keep `flake.lock` as the Nix-generated root-only lock for the flake entry point.
 - Home Manager installs only Noctalia v5 from the shared `nixpkgs` pin. Share the existing v5 UI settings between `oung` and `chan`; do not restore v4, Hyprlock, Hypridle, or automatic idle locking.
+- [`topology.md`](topology.md) explains the MacBook-to-ThinkPad SSH tunnel and port forwarding. Keep current setup and operating instructions in the [README](README.md#remote-development-from-the-macbook-neo).
 - `assets/` contains root-owned static inputs, including wallpapers and locally packaged font files. Preserve referenced paths and avoid rewriting binary assets unnecessarily.
 - Do not commit new credentials or secrets.
 
