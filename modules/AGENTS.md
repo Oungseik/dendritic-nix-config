@@ -6,7 +6,7 @@ Implement flake outputs as composable feature modules discovered recursively by 
 
 ## Ownership
 
-- `flake-parts.nix` defines shared flake-parts systems and the mergeable `flake.homeModules` and `flake.homeConfigurations` options.
+- `flake-parts.nix` defines package outputs for `x86_64-linux`, `aarch64-linux`, and `aarch64-darwin` and the mergeable `flake.homeModules` and `flake.homeConfigurations` options.
 - `home/` composes Home Manager profiles and owns per-user base settings.
 - `hosts/` composes NixOS systems: `shared.nix` owns reusable host settings, while each host owns its hostname, user accounts, hardware, filesystems, interface-specific firewall rules, and state version.
 - `nixosModules/` owns reusable system features. Its Niri feature provides `xwayland-satellite` for on-demand X11 compatibility. Its Waydroid feature enables containerized Android apps with nftables networking for current kernels.
@@ -69,7 +69,7 @@ Implement flake outputs as composable feature modules discovered recursively by 
 
 ## Verification
 
-- Run `just check-nixos` for system or package changes.
+- Run `just check-nixos` for system or package changes. For shared input or platform changes, also run `nix flake check --no-build --all-systems`.
 - After a kernel change on `hongsawatoi`, verify `modinfo -n msi-ec` resolves under `updates/` and `udevadm info -q property /sys/class/power_supply/BAT1` includes `CHARGE_LIMIT=70,80`. Expect `/sys/module/msi_ec/taint` to report `O` (out-of-tree), not `E` (unverified).
 - Run `nix run .#airmux -- --help` and confirm `init` and `clean` are listed after an Airmux update.
 - Run `nix run .#opencode-desktop -- --version` on x86-64 Linux after updating OpenCode Desktop.
