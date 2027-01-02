@@ -176,6 +176,20 @@ To update pins:
   and `cargoHash`. Outline's mutable URL may stop matching its pinned hash.
 - Run the [checks below](#check) and apply changes using the order above.
 
+## Local music
+
+For `oung`, MPD reads `~/Music` and mpd-mpris exposes playback controls to the
+desktop. Both stay off at login. Run these commands in a terminal without `sudo`:
+
+```sh
+music start    # Start both services
+rmpc           # Open the terminal player
+music stop     # Stop both services when finished
+```
+
+Quitting [rmpc](https://github.com/mierak/rmpc) leaves playback running.
+Run `rmpc update` while MPD is running to scan for new files.
+
 ## Remote development from the MacBook Neo
 
 On the ThinkPad, run `tv access` as `oung`. The preview shows current status

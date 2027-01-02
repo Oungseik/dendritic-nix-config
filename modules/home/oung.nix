@@ -21,7 +21,7 @@
       self.homeModules.git
       self.homeModules.helix
       # self.homeModules.hyprland
-      # self.homeModules.music
+      self.homeModules.music
       self.homeModules.neovim
       self.homeModules.niri
       self.homeModules.noctalia

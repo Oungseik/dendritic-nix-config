@@ -3,22 +3,6 @@
   flake.homeModules.shellScripts =
     { pkgs, ... }:
     let
-      launchRmpc = pkgs.writeShellApplication {
-        name = "launch-rmpc";
-        runtimeInputs = with pkgs; [
-          jq
-          kitty
-          niri
-          rmpc
-        ];
-        text = ''
-          id=$(niri msg --json windows | jq -r 'first(.[] | select(.app_id == "rmpc") | .id) // empty')
-          [[ -z $id ]] || exec niri msg action focus-window --id "$id"
-
-          exec kitty --class rmpc -e rmpc
-        '';
-      };
-
       qrScan = pkgs.writeShellApplication {
         name = "qr-scan";
         runtimeInputs = with pkgs; [
@@ -38,10 +22,7 @@
       };
     in
     {
-      home.packages = [
-        launchRmpc
-        qrScan
-      ];
+      home.packages = [ qrScan ];
 
       xdg.desktopEntries.qr-scan = {
         name = "QR Scan";

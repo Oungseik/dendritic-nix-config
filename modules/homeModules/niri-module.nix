@@ -72,10 +72,6 @@
               _props."hotkey-overlay-title" = "Open Neovide";
               spawn = [ "neovide" ];
             };
-            "Mod+Shift+M" = {
-              _props."hotkey-overlay-title" = "Toggle music player: rmpc";
-              spawn = [ "launch-rmpc" ];
-            };
             "Mod+Shift+Insert" = {
               _props."hotkey-overlay-title" = "Open password picker: television";
               spawn = [
@@ -363,14 +359,6 @@
                   "app-id" = "^(discord|slack)$";
                 };
                 "open-on-workspace" = "communication";
-              };
-            }
-            {
-              "window-rule" = {
-                match._props."app-id" = "^rmpc$";
-                "open-floating" = true;
-                "default-column-width".proportion = 0.6;
-                "default-window-height".proportion = 0.8;
               };
             }
             {
